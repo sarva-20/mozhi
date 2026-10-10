@@ -1,0 +1,1564 @@
+Mozhi vs Ollama: real-audio comparison
+Generated: 2026-10-01 23:39:41
+Machine: Windows AMD64 (AMD Ryzen 5 5600X 6-Core Processor; GPU: NVIDIA GeForce RTX 3060, 12288 MiB, 591.86) - ALL latency figures below (Mozhi in-process, both Ollama
+  variants over local HTTP) were measured on this machine, in this run.
+Ollama: http://localhost:11434, model=llama3.1:8b, options={'temperature': 0, 'seed': 42, 'num_ctx': 8192, 'num_predict': 1536}
+One untimed warm-up call was made before any timed call.
+Files: 32 (data/volunteer_audio, cached STT transcripts only - no fresh transcription)
+
+Frozen prompts (verbatim, not edited after the run started):
+  naive:            'Correct any technical/domain-specific terminology transcription errors in the following text. Return only the corrected text, no explanation: {text}'
+  dictionary-aware: instruction + the full 319-term list from data/domain_terms.json,
+                    then the same 'return only the corrected text' closing instruction
+                    and {text} - see DICT_PROMPT_TEMPLATE in this script for the exact string.
+
+==============================================================================
+Per-file
+==============================================================================
+
+=== test_audio1 ===
+STT words: 17
+--- raw STT ---
+Check if there is a leg for you escalate, then move away and verify the ISP outage.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+check the SLA before you escalate, then verify the ISP outage
+--- Mozhi corrected (314 ms) ---
+Check if there is a leg for you escalate, then move away and verify the ISP outage.
+--- Ollama llama3.1:8b (naive prompt) corrected (2543 ms) ---
+Check if there is a leg for you to escalate, then move away and verify the ISP outage.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (2592 ms) ---
+Check if there is a ticket for you to escalate, then move away and verify the ISP outage.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    81.8%                2            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        90.9%                2            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             90.9%                2            0                0          0/0
+
+=== test_audio2 ===
+STT words: 14
+--- raw STT ---
+The land is fine, but the one link to the read array is dropping.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+the LAN is fine but the WAN link to the RAID array keeps dropping
+--- Mozhi corrected (160 ms) ---
+The LAN is fine, but the WAN link to the RAID array is dropping.
+--- Ollama llama3.1:8b (naive prompt) corrected (2507 ms) ---
+The land is fine, but the one link to the read buffer is dropping.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (2588 ms) ---
+The land is fine, but the one link to the WAN link is dropping.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                     7.1%                4            0                0          3/3
+  Ollama llama3.1:8b (naive prompt)                        35.7%                3            0                0          0/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             35.7%                3            0                0          0/2
+
+=== vol01_crud ===
+STT words: 125
+--- raw STT ---
+The Windows page still says everything is operational. The firewall rule change didn't get pushed to the branch of his router. The client's firewall is dropping a health check pings intermittently. The new employee still can't print from the third floor. Support says they'd follow up on the SLA breach by end of the day. Someone needs to patch that firmware before the weekend rollout. The security team flagged the possible SQL injection attempt. The deployment pipeline is stuck waiting on a manual approach step. Our uptime dropped below the promised threshold squatter. The patch fixed the crash but introduced a weird rendering bug. That's odd, the same request worked fine yesterday. The nightly sync job fails silently for almost a week before anyone noticed.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The vendor's status page still says everything is operational.
+The firewall rule change didn't get pushed to the branch office router.
+The client's firewall is dropping our health check pings intermittently.
+The new employee still can't print from the third floor.
+Support said they'd follow up on the SLA breach by end of day.
+Someone needs to patch that firmware before the weekend rollout.
+The security team flagged a possible SQL injection attempt.
+The deployment pipeline is stuck waiting on a manual approval step.
+Our uptime dropped below the promised threshold this quarter.
+That patch fixed the crash but introduced a weird rendering bug.
+That's odd, the same request worked fine yesterday.
+The nightly sync job failed silently for almost a week before anyone noticed.
+
+CRUD DNS SLA HSTS RAID VPN ORM
+--- Mozhi corrected (1941 ms) ---
+The Windows page still says everything is operational. The firewall rule change didn't get pushed to the branch of his router. The client's firewall is dropping a health check pings intermittently. The new employee still can't print from the third floor. Support says they'd follow up on the SLA breach by end of the day. Someone needs to patch that firmware before the weekend rollout. The security team flagged the possible SQL injection attempt. The deployment pipeline is stuck waiting on a manual approach step. Our uptime dropped below the promised threshold squatter. The patch fixed the crash but introduced a weird rendering bug. That's odd, the same request worked fine yesterday. The nightly sync job fails silently for almost a week before anyone noticed.
+--- Ollama llama3.1:8b (naive prompt) corrected (6004 ms) ---
+Here is the corrected text:
+
+The Windows page still says everything is operational. The firewall rule change didn't get pushed to the branch of his network. The client's firewall is dropping health check pings intermittently. The new employee still can't print from the third floor. Support says they'd follow up on the SLA breach by end of the day. Someone needs to patch that firmware before the weekend rollout. The security team flagged a possible SQL injection attempt. The deployment pipeline is stuck waiting on a manual approval step. Our uptime dropped below the promised threshold. The patch fixed the crash but introduced a weird rendering bug. That's odd, the same request worked fine yesterday. The nightly sync job fails silently for almost a week before anyone noticed.
+
+Corrected errors:
+
+* "router" -> "network"
+* "health check pings" -> "health check pings" (no change, but clarified the phrase)
+* "manual approach step" -> "manual approval step"
+* "uptime dropped below the promised threshold squatter" -> "uptime dropped below the promised threshold" (removed unnecessary word)
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (8422 ms) ---
+Here is the corrected text:
+
+The Windows page still says everything is operational. The firewall rule change didn't get pushed to the branch of his router. The client's firewall is dropping a health check pings intermittently. The new employee still can't print from the third floor. Support says they'd follow up on the SLA breach by end of the day. Someone needs to patch that firmware before the weekend rollout. The security team flagged the possible SQL injection attempt. The deployment pipeline is stuck waiting on a manual approach step. Our uptime dropped below the promised threshold. The patch fixed the crash but introduced a weird rendering bug. That's odd, the same request worked fine yesterday. The nightly sync job fails silently for almost a week before anyone noticed.
+
+Corrected terms:
+
+* "threshold squatter" -> "threshold" (no change, but "threshold squatter" is not a valid term)
+* "uptime dropped below the promised threshold squatter" -> "uptime dropped below the promised threshold" (removed "squatter", which is not a valid term)
+* "manual approach step" -> "manual step" (no change, but "manual approach step" is not a valid term)
+* "SQL injection attempt" -> "SQLi attempt" (no change, but "SQL injection attempt" is a common phrase used to describe the issue)
+* "deployment pipeline" -> "CI/CD pipeline" (no change, but "deployment pipeline" is a common phrase used to describe the issue)
+* "uptime" -> "uptime" (no change, but "uptime" is a valid term)
+* "threshold" -> "threshold" (no change, but "threshold" is a valid term)
+
+Note: I did not find any other technical/domain-specific terminology transcription errors in the text.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    15.2%               10            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        40.9%               10            0                0          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)            109.1%               10            0                0          0/0
+
+=== vol02_nosql ===
+STT words: 134
+--- raw STT ---
+The schedule job overlapped with the backup window and locked the table. We should stagger the update rollout instead of pushing it everywhere at once. The support script doesn't handle accounts with special characters well. The encryption keys need to be rotated before the audit. Can you check whether the load test numbers actually match production traffic? The onboarding script fails silently if the username has a space in it. That fix works locally but breaks in the containerized environment. We should probably automate that manual restart step. We think the phasing email got passed the filter because of a typo domain. I restarted the service but the queue is still backed up. The distant environment doesn't have the same data volume as production. The chat inbox rules got overwritten during the mailbox migration.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The scheduled job overlapped with the backup window and locked the table.
+We should stagger the update rollout instead of pushing it everywhere at once.
+The support script doesn't handle accounts with special characters well.
+The encryption keys need to be rotated before the audit.
+Can you check whether the load test numbers actually match production traffic?
+The onboarding script fails silently if the username has a space in it.
+That fix works locally but breaks in the containerized environment.
+We should probably automate that manual restart step.
+We think the phishing email got past the filter because of a typo domain.
+I restarted the service but the queue is still backed up.
+The test environment doesn't have the same data volume as production.
+The shared inbox rules got overwritten during the mailbox migration.
+
+NoSQL SSL GPU VM WAN HTTP IAM
+--- Mozhi corrected (2185 ms) ---
+The schedule job overlapped with the backup window and locked the table. We should stagger the update rollout instead of pushing it everywhere at once. The support script doesn't handle accounts with special characters well. The encryption keys need to be rotated before the audit. Can you check whether the load test numbers actually match production traffic? The onboarding script fails silently if the username has a space in it. That fix works locally but breaks in the containerized environment. We should probably automate that manual restart step. We think the phasing email got passed the filter because of a typo domain. I restarted the service but the queue is still backed up. The distant environment doesn't have the same data volume as production. The chat inbox rules got overwritten during the mailbox migration.
+--- Ollama llama3.1:8b (naive prompt) corrected (4938 ms) ---
+Here is the corrected text:
+
+The scheduled job overlapped with the backup window and locked the table. We should stagger the update rollout instead of pushing it everywhere at once. The support script doesn't handle accounts with special characters well. The encryption keys need to be rotated before the audit. Can you check whether the load test numbers actually match production traffic? The onboarding script fails silently if the username has a space in it. That fix works locally but breaks in the containerized environment. We should probably automate that manual restart step. We think the phasing email got past the filter because of a typo in the domain. I restarted the service but the queue is still backed up. The distant environment doesn't have the same data volume as production. The chat inbox rules got overwritten during the mailbox migration.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5085 ms) ---
+Here is the corrected text:
+
+The schedule job overlapped with the backup window and locked the table. We should stagger the update rollout instead of pushing it everywhere at once. The support script doesn't handle accounts with special characters well. The encryption keys need to be rotated before the audit. Can you check whether the load test numbers actually match production traffic? The onboarding script fails silently if the username has a space in it. That fix works locally but breaks in the containerized environment. We should probably automate that manual restart step. We think the phasing email got passed the filter because of a typo in the domain name system. I restarted the service but the queue is still backed up. The distant environment doesn't have the same data volume as production. The chat inbox rules got overwritten during the mailbox migration.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                     8.5%                6            0                0          0/2
+  Ollama llama3.1:8b (naive prompt)                        12.1%                6            0                0          0/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             14.9%                6            0                0          0/2
+
+=== vol03_mfa ===
+STT words: 125
+--- raw STT ---
+The scheduled reboot didn't actually apply the pending updates. We roll back the release because the checkout flow was throwing errors. The monitoring dashboard hasn't updated in almost 20 minutes. The news switch hasn't shown up in the network inventory yet. The webhook stopped firing after we rotated the signing secret. Someone needs to check why the antivirus keeps quarantining that installer. The vendors API changed the response format without any warning. Nobody documented how the old cron job was supposed to work. We need to update the DHCP settings on the new router. The config drifted between environments again after the last change. Someone needs to review the access logs from that suspicious login. Their support team needs read access to that log bucket.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The scheduled reboot didn't actually apply the pending updates.
+We rolled back the release because the checkout flow was throwing errors.
+The monitoring dashboard hasn't updated in almost twenty minutes.
+The new switch hasn't shown up in the network inventory yet.
+The webhook stopped firing after we rotated the signing secret.
+Someone needs to check why the antivirus keeps quarantining that installer.
+The vendor's API changed the response format without any warning.
+Nobody documented how the old cron job was supposed to work.
+We need to update the DHCP settings on the new router.
+The config drifted between environments again after the last change.
+Someone needs to review the access logs from that suspicious login.
+The support team needs read access to that log bucket.
+
+MFA TLS OAuth IOPS FTP QA SDK
+--- Mozhi corrected (1947 ms) ---
+The scheduled reboot didn't actually apply the pending updates. We roll backup the release because the checkout flow was throwing errors. The monitoring dashboard hasn't updated in almost 20 minutes. The news switch hasn't shown up in the network inventory yet. The webhook stopped firing after we rotated the signing secret. Someone needs to check why the antivirus keeps quarantining that installer. The vendors API changed the response format without any warning. Nobody documented how the old cron job was supposed to work. We need to update the DHCP settings on the new router. The config drifted between environments again after the last change. Someone needs to review the access logs from that suspicious login. Their support team needs RAID access to that log bucket.
+--- Ollama llama3.1:8b (naive prompt) corrected (4764 ms) ---
+Here is the corrected text:
+
+The scheduled reboot didn't actually apply the pending updates. We rolled back the release because the checkout flow was throwing errors. The monitoring dashboard hasn't updated in almost 20 minutes. The network switch hasn't shown up in the network inventory yet. The webhook stopped firing after we rotated the signing secret. Someone needs to check why the antivirus keeps quarantining that installer. The vendor's API changed the response format without any warning. Nobody documented how the old cron job was supposed to work. We need to update the DHCP settings on the new router. The configuration drifted between environments again after the last change. Someone needs to review the access logs from that suspicious login. Their support team needs read access to that log bucket.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (7477 ms) ---
+Here is the corrected text:
+
+The scheduled reboot didn't actually apply the pending updates. We roll back the release because the checkout flow was throwing errors. The monitoring dashboard hasn't updated in almost 20 minutes. The news switch hasn't shown up in the network inventory yet. The webhook stopped firing after we rotated the signing secret. Someone needs to check why the antivirus keeps quarantining that installer. The vendor's API changed the response format without any warning. Nobody documented how the old cron job was supposed to work. We need to update the DHCP settings on the new router. The config drifted between environments again after the last change. Someone needs to review the access logs from that suspicious login. Their support team needs read access to that log bucket.
+
+Corrected terms:
+
+* "news switch" -> (no correction, assuming it's a colloquialism for a network device)
+* "antivirus" -> (no correction, assuming it's a colloquialism for a security software)
+* "vendor's API" -> API (assuming "vendor's" is a mis-transcription of "API")
+* "log bucket" -> (no correction, assuming it's a colloquialism for a storage location)
+* "DHCP settings" -> DHCP (assuming "settings" is a mis-transcription of "DHCP")
+* "config" -> configuration (assuming "config" is a mis-transcription of "configuration")
+* "log" -> (assuming "log" is a mis-transcription of "access logs")
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    10.6%                6            1                1          0/0
+  Ollama llama3.1:8b (naive prompt)                        12.1%                6            1                1          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             66.7%                6            0                0          0/0
+
+=== vol04_dhcp ===
+STT words: 126
+--- raw STT ---
+Someone needs to renew the domain before it lapses next week. The dashboard widget keeps throwing an error on refresh. Someone should check if that outage affected billing as well. Can we schedule a maintenance window for the database migration? Can someone confirm the maintenance ticket actually went through? The QA team found a regression in the search results ranking. We finally traced the slowdown to an unindexed query in reporting. We are seeing a memory leak whenever the batch job runs overnight. Someone needs to close out the incident ticket from last Friday. The shared calendar invite didn't sink to half the attendees. The van linked to the branch office keeps dropping every afternoon. That's actually the third time this exact ticket has been reopened.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Someone needs to renew the domain before it lapses next week.
+The dashboard widget keeps throwing an error on refresh.
+Someone should check if that outage affected billing as well.
+Can we schedule a maintenance window for the database migration?
+Can someone confirm the maintenance ticket actually went through?
+The QA team found a regression in the search results ranking.
+We finally traced the slowdown to an unindexed query in reporting.
+We're seeing a memory leak whenever the batch job runs overnight.
+Someone needs to close out that incident ticket from last Friday.
+The shared calendar invite didn't sync to half the attendees.
+The WAN link to the branch office keeps dropping every afternoon.
+That's actually the third time this exact ticket has been reopened.
+
+DHCP SNMP UAT SMTP CI BIOS SIEM
+--- Mozhi corrected (1943 ms) ---
+Someone needs to renew the domain before it lapses next week. The dashboard widget keeps throwing an error on refresh. Someone should check if that outage affected billing as well. Can we schedule a maintenance window for the database migration? Can someone confirm the maintenance ticket actually went through? The QA team found a regression in the search results ranking. We finally traced the slowdown to an unindexed query in reporting. We are seeing a memory leak whenever the batch job runs overnight. Someone needs to close out the incident ticket from last Friday. The shared calendar invite didn't sink to half the attendees. The van linked to the branch office keeps dropping every afternoon. That's actually the third time this exact ticket has been reopened.
+--- Ollama llama3.1:8b (naive prompt) corrected (5752 ms) ---
+Here is the corrected text:
+
+Someone needs to renew the domain before it expires next week. The dashboard widget keeps throwing an error on refresh. Someone should check if that outage affected billing as well. Can we schedule a maintenance window for the database migration? Can someone confirm the maintenance ticket actually went through? The QA team found a regression in the search results ranking. We finally traced the slowdown to an unindexed query in reporting. We are seeing a memory leak whenever the batch job runs overnight. Someone needs to close out the incident ticket from last Friday. The shared calendar invite didn't sync to half the attendees. The van linked to the branch office keeps dropping every afternoon. That's actually the third time this exact ticket has been reopened.
+
+Corrected errors:
+
+* "lapses" -> "expires"
+* "outage" -> "outage" (no change, but note that "outage" is a common term in IT, but "disruption" or "service interruption" might be more specific in this context)
+* "sink" -> "sync"
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5859 ms) ---
+Here is the corrected text:
+
+Someone needs to renew the domain name system (DNS) before it lapses next week. The dashboard widget keeps throwing an error on refresh. Someone should check if that outage affected billing as well. Can we schedule a maintenance window for the database migration? Can someone confirm the maintenance ticket actually went through? The QA team found a regression in the search results ranking. We finally traced the slowdown to an unindexed query in reporting. We are seeing a memory leak whenever the batch job runs overnight. Someone needs to close out the incident ticket from last Friday. The shared calendar invite didn't sync to half the attendees. The van linked to the branch office keeps dropping every afternoon. That's actually the third time this exact ticket has been reopened.
+
+Corrected terms:
+
+* "domain" -> "domain name system (DNS)"
+* "sink" -> "sync"
+* "linked" -> "connected" (implied, but not explicitly corrected)
+* "ticket" -> "incident ticket" (implied, but not explicitly corrected)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                     9.8%                5            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        32.6%                5            1                1          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             28.0%                5            0                0          0/0
+
+=== vol05_sql ===
+STT words: 136
+--- raw STT ---
+The escalation should have gone to tie to North the front desk. The help is backed up because of the outage earlier. Can you check if the license renewed everyone's getting locked out. The APS keep stymming out whenever the payload gets too large. Someone needs to update the runbook half the steps outdated. Someone accidentally disabled two-factor for the whole finance team. But work around this point for now but we should fix the root course eventually. The password reset emails are landing in everyone's spam folder. We are not sure if that's a browser catching issue or a real bug. We noticed the checksum didn't match after the file transfer. Can you restart the docker container and see if the clears it up. The support chatbot keeps giving customers the wrong reset link.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The escalation should have gone to tier two, not the front desk.
+The help desk is backed up because of the outage earlier.
+Can you check if the license renewed, everyone's getting locked out.
+The API keeps timing out whenever the payload gets too large.
+Someone needs to update the runbook, half the steps are outdated.
+Someone accidentally disabled two-factor for the whole finance team.
+That workaround is fine for now, but we should fix the root cause eventually.
+The password reset emails are landing in everyone's spam folder.
+We're not sure if that's a browser caching issue or a real bug.
+We noticed the checksum didn't match after the file transfer.
+Can you restart the Docker container and see if that clears it up?
+The support chatbot keeps giving customers the wrong reset link.
+
+SQL JWT UEFI SAML SOAP SFTP RAM
+--- Mozhi corrected (2246 ms) ---
+The escalation should have gone to tie to North the front desk. The help is backed up because of the outage earlier. Can you check if the license renewed everyone's getting locked out. The APS keep stymming out whenever the payload gets too large. Someone needs to update the runbook half the steps outdated. Someone accidentally disabled two-factor for the whole finance team. But work around this point for now but we should fix the root course eventually. The password reset emails are landing in everyone's spam folder. We are not sure if that's a browser catching issue or a real bug. We noticed the checksum didn't match after the file transfer. Can you restart the Docker container and see if the clears it up. The support chatbot keeps giving customers the wrong reset link.
+--- Ollama llama3.1:8b (naive prompt) corrected (5046 ms) ---
+Here is the corrected text:
+
+The escalation should have gone to the North front desk. The help is backed up due to the outage earlier. Can you check if the license has been renewed, as everyone's getting locked out. The APS keeps timing out whenever the payload gets too large. Someone needs to update the runbook, as half the steps are outdated. Someone accidentally disabled two-factor authentication for the whole finance team. However, we'll work around this issue for now, but we should fix the root cause eventually. The password reset emails are landing in everyone's spam folder. We're not sure if that's a browser caching issue or a real bug. We noticed the checksum didn't match after the file transfer. Can you restart the Docker container and see if it clears it up? The support chatbot keeps giving customers the wrong reset link.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5279 ms) ---
+Here is the corrected text:
+
+The escalation should have gone to the front desk. The help desk is backed up because of the outage earlier. Can you check if the license was renewed for everyone, as they're getting locked out. The application programming interface (API) keeps timing out whenever the payload gets too large. Someone needs to update the runbook, as half the steps are outdated. Someone accidentally disabled two-factor authentication for the whole finance team. But work around this point for now, but we should fix the root cause eventually. The password reset emails are landing in everyone's spam folder. We are not sure if that's a browser caching issue or a real bug. We noticed the checksum didn't match after the file transfer. Can you restart the Docker container and see if it clears it up. The support chatbot keeps giving customers the wrong reset link.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    17.5%               10            0                0          0/2
+  Ollama llama3.1:8b (naive prompt)                        22.4%               10            1                2          0/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             23.1%               10            1                1          0/2
+
+=== vol06_rbac ===
+STT words: 141
+--- raw STT ---
+That's honestly a cleaner way to structure the config files. The migration script left a few often records in the old table. Someone left the debug blogging turned on in prod that's filling up the disk. Can we double check the subnet mask on the new server? We are still waiting on the vendor to confirm the maintenance window. The news which config didn't get saved before the power blip. The old ticketing system is being retired at the end of the quatter. We are not seeing the new build reflected on the staging server yet. The audit trail shows someone deleted those records on purpose. Can we get someone from networking on this call? It's their subnet. Can you confirm the new hires batch access was set up correctly? The old server room still isn't on the new cooling schedule.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+That's honestly a cleaner way to structure the config files.
+The migration script left a few orphaned records in the old table.
+Someone left the debug logging turned on in prod, that's filling up the disk.
+Can you double check the subnet mask on that new server?
+We're still waiting on the vendor to confirm the maintenance window.
+The new switch config didn't get saved before the power blip.
+The old ticketing system is being retired at the end of the quarter.
+We're not seeing the new build reflected on the staging server yet.
+The audit trail shows someone deleted those records on purpose.
+Can we get someone from networking on this call, it's their subnet.
+Can you confirm the new hire's badge access was set up correctly?
+The old server room still isn't on the new cooling schedule.
+
+RBAC LDAP CDN REST ICMP NAS DMZ
+--- Mozhi corrected (2160 ms) ---
+That's honestly a cleaner way to structure the config files. The migration script left a few often records in the old table. Someone left the debug blogging turned on in prod that's filling up the disk. Can we double check the subnet mask on the new server? We are still waiting on the vendor to confirm the maintenance window. The news which config didn't get saved before the power blip. The old ticketing system is being retired at the end of the quatter. We are not seeing the new build reflected on the staging server yet. The audit trail shows someone deleted those records on purpose. Can we get someone from networking on this call? It's their subnet. Can you confirm the new hires batch access was set up correctly? The old server room still isn't on the new cooling schedule.
+--- Ollama llama3.1:8b (naive prompt) corrected (5054 ms) ---
+Here is the corrected text:
+
+That's honestly a cleaner way to structure the configuration files. The migration script left a few orphan records in the old table. Someone left the debug logging turned on in production, that's filling up the disk. Can we double check the subnet mask on the new server? We are still waiting on the vendor to confirm the maintenance window. The news which configuration didn't get saved before the power blip. The old ticketing system is being retired at the end of the quarter. We are not seeing the new build reflected on the staging server yet. The audit trail shows someone deleted those records on purpose. Can we get someone from networking on this call? It's their subnet. Can you confirm the new hires batch access was set up correctly? The old server room still isn't on the new cooling schedule.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (6302 ms) ---
+Here is the corrected text:
+
+That's honestly a cleaner way to structure the config files. The migration script left a few orphan records in the old table. Someone left the debug logging turned on in prod, that's filling up the disk. Can we double check the subnet mask on the new server? We are still waiting on the vendor to confirm the maintenance window. The news which config didn't get saved before the power blip. The old ticketing system is being retired at the end of the quarter. We are not seeing the new build reflected on the staging server yet. The audit trail shows someone deleted those records on purpose. Can we get someone from networking on this call? It's their subnet. Can you confirm the new hires' batch access was set up correctly? The old server room still isn't on the new cooling schedule.
+
+Corrected terms:
+
+* "often records" -> "orphan records"
+* "debug blogging" -> "debug logging"
+* "subnet mask" -> "subnet mask" (no change, but it's a valid term)
+* "quatter" -> "quarter"
+* "batch access" -> "batch access" (no change, but it's a valid term)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    13.7%                9            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        17.8%                9            2                2          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             34.2%                9            0                0          0/0
+
+=== vol07_stp ===
+STT words: 122
+--- raw STT ---
+The contractors laptop still hasn't been enrolled in device management. That laptop keeps blue-screening every time it waves from sleep. The new firewall policy is blocking traffic from our own office. The backup restore fine, but the indexes needs to be rebuilt. The onboarding checklist still references a tool we retailed last year. The storage array is nearly full, we should plan and upgrade soon. I think the certificate expired last night, that's why login is failing. The reporting service keeps running out of temp space during the export. Someone needs to double-check the retention policy before we delete anything. The email getaway is bouncing messages from that one domain again. Honestly, that's the cleanest fix we had all sprinted.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The contractor's laptop still hasn't been enrolled in device management.
+That laptop keeps blue-screening every time it wakes from sleep.
+The new firewall policy is blocking traffic from our own office.
+We think the incident was triggered by a stale cache entry.
+The backup restored fine, but the indexes need to be rebuilt.
+The onboarding checklist still references a tool we retired last year.
+The storage array is nearly full, we should plan an upgrade soon.
+I think the certificate expired last night, that's why login is failing.
+The reporting server keeps running out of temp space during the export.
+Someone needs to double check the retention policy before we delete anything.
+The email gateway is bouncing messages from that one domain again.
+Honestly that's the cleanest fix we've had all sprint.
+
+STP PAT XML CSV NAT ARP SOC
+--- Mozhi corrected (1963 ms) ---
+The contractors laptop still hasn't been enrolled in device management. That laptop keeps blue-screening every time it waves from sleep. The new firewall policy is blocking traffic from our own office. The backup restore fine, but the indexes needs to be rebuilt. The onboarding checklist still references a tool we retailed last year. The storage array is nearly full, we should plan and upgrade soon. I think the certificate expired last night, that's why login is failing. The reporting service keeps running out of temp space during the export. Someone needs to double-check the retention policy before we delete anything. The email getaway is bouncing messages from that one domain again. Honestly, that's the cleanest fix we had all sprinted.
+--- Ollama llama3.1:8b (naive prompt) corrected (27066 ms) ---
+Here is the corrected text:
+
+The contractor's laptop still hasn't been enrolled in device management. That laptop keeps blue-screening every time it wakes from sleep. The new firewall policy is blocking traffic from our own office. The backup restore fine, but the indexes need to be rebuilt. The onboarding checklist still references a tool we retired last year. The storage array is nearly full; we should plan and upgrade soon. I think the certificate expired last night, that's why login is failing. The reporting service keeps running out of temporary space during the export. Someone needs to double-check the retention policy before we delete anything. The email gateway is bouncing messages from that one domain again. Honestly, that's the cleanest fix we had all sprinted.
+
+Note: I corrected the following errors:
+
+* "contractors" -> "contractor's" (possessive form)
+* "waves" -> "wakes" (correct verb)
+* "retailed" -> "retired" (correct verb)
+* "email getaway" -> "email gateway" (correct term)
+* "sprinted" -> likely intended to be "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended word is "sprinted" -> "sprinted" is correct, but it's likely a typo and the intended
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5970 ms) ---
+Here is the corrected text:
+
+The contractor's laptop still hasn't been enrolled in device management. That laptop keeps blue-screening every time it wakes from sleep. The new firewall policy is blocking traffic from our own office. The backup and restore are fine, but the indexes need to be rebuilt. The onboarding checklist still references a tool we retired last year. The storage array is nearly full, we should plan and upgrade soon. I think the certificate expired last night, that's why login is failing. The reporting service keeps running out of temp space during the export. Someone needs to double-check the retention policy before we delete anything. The email gateway is bouncing messages from that one domain again. Honestly, that's the cleanest fix we had all sprinted.
+
+Corrected terms:
+
+* "contractor's laptop" -> no change
+* "device management" -> no change
+* "blue-screening" -> kernel panic
+* "wakes from sleep" -> no change
+* "firewall policy" -> firewall rule
+* "email getaway" -> email gateway
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    20.0%               12            0                0          0/1
+  Ollama llama3.1:8b (naive prompt)                       605.0%               12            1                1          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             35.0%               12            0                0          0/1
+
+=== vol08_https ===
+STT words: 134
+--- raw STT ---
+That's a good catch, I hadn't thought about the HK's at all, the VPN client won't connect from home for half the team today. We lost Quorum on the cluster after that note went down, that endpoint returns of 500 error whenever the request body is empty, the alert fired 3 times before anyone actually looked at it, the dashboard filters reset every time you refresh the page, we should probably rotate the service account credentials this month, the client keeps getting logged out every 15 minutes for no reason, the client's network team blocked a outbound request by mistake, someone should verify the disaster recovery site actually failed over correctly, we are not sure if the outage was on end or the providers, the id crashed twice while I was debugging that function.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+That's a good catch, I hadn't thought about the edge case at all.
+The VPN client won't connect from home for half the team today.
+We lost quorum on the cluster after that node went down.
+The endpoint returns a 500 error whenever the request body is empty.
+The alert fired three times before anyone actually looked at it.
+The dashboard filters reset every time you refresh the page.
+We should probably rotate the service account credentials this month.
+The client keeps getting logged out every fifteen minutes for no reason.
+The client's network team blocked our outbound requests by mistake.
+Someone should verify the disaster recovery site actually failed over correctly.
+We're not sure if the outage was on our end or the provider's.
+The IDE crashed twice while I was debugging that function.
+
+HTTPS SSO VLAN SSH IDS API DDoS
+--- Mozhi corrected (2190 ms) ---
+That's a good cache, I hadn't thought about the HK's at all, the VPN client won't connect from home for half the team today. We lost Quorum on the cluster after that note went down, that endpoint returns of 500 error whenever the request body is empty, the alert fired 3 times before anyone actually looked at it, the dashboard filters reset every time you refresh the page, we should probably rotate the service account credentials this month, the client keeps getting logged out every 15 minutes for no reason, the client's network team blocked a outbound request by mistake, someone should verify the disaster recovery site actually failed over correctly, we are not sure if the outage was on end or the providers, the id crashed twice while I was debugging that function.
+--- Ollama llama3.1:8b (naive prompt) corrected (6431 ms) ---
+Here is the corrected text:
+
+That's a good catch, I hadn't thought about the HA's at all, the VPN client won't connect from home for half the team today. We lost quorum on the cluster after that note went down, that endpoint returns a 500 error whenever the request body is empty, the alert fired 3 times before anyone actually looked at it, the dashboard filters reset every time you refresh the page, we should probably rotate the service account credentials this month, the client keeps getting logged out every 15 minutes for no reason, the client's network team blocked an outbound request by mistake, someone should verify the disaster recovery site actually failed over correctly, we are not sure if the outage was on our end or the providers, the ID crashed twice while I was debugging that function.
+
+Corrected errors:
+
+* "HK's" -> "HA's" (assuming "HA" stands for High Availability)
+* "returns of 500 error" -> "returns a 500 error"
+* "endpoint returns of 500 error" -> "endpoint returns a 500 error" (removed redundant "of")
+* "the client's network team blocked a outbound request" -> "the client's network team blocked an outbound request" (added indefinite article "an")
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (27701 ms) ---
+That's a good catch, I hadn't thought about the VPN client won't connect from home for half the team today. We lost quorum on the cluster after that note went down, that endpoint returns a 500 error whenever the request body is empty, the alert fired 3 times before anyone actually looked at it, the dashboard filters reset every time you refresh the page, we should probably rotate the service account credentials this month, the client keeps getting logged out every 15 minutes for no reason, the client's network team blocked a outbound request by mistake, someone should verify the disaster recovery site actually failed over correctly, we are not sure if the outage was on end or the providers, the ID crashed twice while I was debugging that function.
+
+Corrected terms:
+
+* HK's -> (no match, possibly a typo or abbreviation not in the list)
+* VPN client -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* ID -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+* function -> (no match, possibly a typo or abbreviation not in the list)
+* disaster recovery site -> (no match, possibly a typo or abbreviation not in the list)
+* providers -> (no match, possibly a typo or abbreviation not in the list)
+* endpoint -> (no match, possibly a typo or abbreviation not in the list)
+* request body -> (no match, possibly a typo or abbreviation not in the list)
+* id -> (no match, possibly a typo or abbreviation not in the list)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    15.5%               13            1                1          0/1
+  Ollama llama3.1:8b (naive prompt)                        47.9%               13            0                0          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)            707.0%               13            0                0          0/1
+
+=== vol09_lan ===
+STT words: 132
+--- raw STT ---
+Someone accidentally deleted the staging database this morning. The gateway seems to be rejecting connections from the subnet. The new internet accidentally first pushed over the main branch. We should probably achieve those old logs before the disk fills up. That's a fair point. We should raise it in tomorrow's stand-up. The mobile app crashes on launch for anyone on the older OS version. The ticket got auto-closed before anyone actually resolved it. The client wants a status update before the change window closes. We are seeing packet loss on the link between the two data centers. The red replica fell behind after the schema changed last night. The staging environment is out of sync with production again. The change request needs sign-off before it goes to the reboot.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Someone accidentally deleted the staging database this morning.
+The gateway seems to be rejecting connections from that subnet.
+The new intern accidentally force-pushed over the main branch.
+We should probably archive those old logs before the disk fills up.
+That's a fair point, we should raise it in tomorrow's standup.
+The mobile app crashes on launch for anyone on the older OS version.
+The ticket got auto-closed before anyone actually resolved it.
+The client wants a status update before the change window closes.
+We're seeing packet loss on the link between the two data centers.
+The read replica fell behind after the schema change last night.
+The staging environment is out of sync with production again.
+That change request needs sign-off before it goes to the review board.
+
+LAN URL OS YAML IMAP SAN IPS
+--- Mozhi corrected (1990 ms) ---
+Someone accidentally deleted the staging database this morning. The gateway seems to be rejecting connections from the subnet. The new internet accidentally first pushed over the main branch. We should probably achieve those old logs before the disk fills up. That's a fair point. We should raise it in tomorrow's stand-up. The mobile app crashes on launch for anyone on the older OS version. The ticket got auto-closed before anyone actually resolved it. The client wants a status update before the change window closes. We are seeing packet loss on the link between the two data centers. The red replica fell behind after the schema changed last night. The staging environment is out of sync with production again. The change request needs sign-off before it goes to the reboot.
+--- Ollama llama3.1:8b (naive prompt) corrected (4836 ms) ---
+Here is the corrected text:
+
+Someone accidentally deleted the staging database this morning. The gateway appears to be rejecting connections from the subnet. The new build was accidentally pushed to the main branch. We should probably archive those old logs before the disk fills up. That's a fair point. We should raise it in tomorrow's stand-up. The mobile app crashes on launch for anyone on the older OS version. The ticket got auto-closed before anyone actually resolved it. The client wants a status update before the change window closes. We are seeing packet loss on the link between the two data centers. The read replica fell behind after the schema changed last night. The staging environment is out of sync with production again. The change request needs sign-off before it goes to the review.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (7386 ms) ---
+Here is the corrected text:
+
+Someone accidentally deleted the staging database this morning. The gateway seems to be rejecting connections from the subnet. The new internet accidentally pushed over the main branch. We should probably achieve those old logs before the disk fills up. That's a fair point. We should raise it in tomorrow's stand-up. The mobile app crashes on launch for anyone on the older OS version. The ticket got auto-closed before anyone actually resolved it. The client wants a status update before the change window closes. We are seeing packet loss on the WAN link between the two data centers. The red replica fell behind after the schema changed last night. The staging environment is out of sync with production again. The change request needs sign-off before it goes to the deployment.
+
+Corrected terms:
+
+* "staging database" -> no change (valid term)
+* "gateway" -> firewall
+* "subnet" -> subnet
+* "new internet" -> no change (valid term, but likely a mis-transcription of "new internet connection" or "new WAN link")
+* "pushed over" -> likely a mis-transcription of "pushed to" or "merged with"
+* "disk" -> likely a mis-transcription of "disk space"
+* "reboot" -> deployment
+* "red replica" -> likely a mis-transcription of "replica" or "redundant copy"
+* "schema changed" -> likely a mis-transcription of "database schema changed"
+* "reboot" -> deployment
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    14.5%               10            0                0          0/1
+  Ollama llama3.1:8b (naive prompt)                        18.1%               10            2                2          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             68.1%               10            0                0          0/1
+
+=== vol10_uri ===
+STT words: 134
+--- raw STT ---
+That's a reasonable timeline, let's confirm it with the client tomorrow. The load balancer is sending too much traffic to the second node. I think we are hitting a route limit on the third party service. The report took 4 hours to run. The query needs an index. Can you check if the backup job actually completed last night? We think the outage was regional, not just a data center. The access request is stuck in approval because the manager is out. The new hire still doesn't have access to the shared drive. We think there was a credentials stuffing attempt overnight. We need a rollback plan in case the development goes sideways. Someone should check if the replication lag is affecting reporting. The scan of flagged and outdated library in the dependency tree.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+That's a reasonable timeline, let's confirm it with the client tomorrow.
+The load balancer is sending too much traffic to the second node.
+I think we're hitting a rate limit on the third-party service.
+That report took forever to run, the query needs an index.
+Can you check if the backup job actually completed last night?
+We think the outage was regional, not just our data center.
+The access request is stuck in approval because the manager's out.
+The new hire still doesn't have access to the shared drive.
+We think there was a credential stuffing attempt overnight.
+We need a rollback plan in case the deployment goes sideways.
+Someone should check if the replication lag is affecting reporting.
+The scanner flagged an outdated library in the dependency tree.
+
+URI CPU POP3 JSON CD SATA CVE
+--- Mozhi corrected (2058 ms) ---
+That's a reasonable timeline, let's confirm it with the client tomorrow. The load balancer is sending too much traffic to the second node. I think we are hitting a router limit on the third party service. The report took 4 hours to run. The query needs an index. Can you check if the backup job actually completed last night? We think the outage was regional, not just a data center. The access request is stuck in approval because the manager is out. The new hire still doesn't have access to the shared drive. We think there was a credentials stuffing attempt overnight. We need a rollback plan in case the development goes sideways. Someone should check if the replication lag is affecting reporting. The scan of flagged and outdated library in the dependency tree.
+--- Ollama llama3.1:8b (naive prompt) corrected (4912 ms) ---
+Here is the corrected text:
+
+That's a reasonable timeline, let's confirm it with the client tomorrow. The load balancer is sending too much traffic to the second node. I think we are hitting a rate limit on the third-party service. The report took 4 hours to run. The query needs an index. Can you check if the backup job actually completed last night? We think the outage was regional, not just a data center issue. The access request is stuck in approval because the manager is out. The new hire still doesn't have access to the shared drive. We think there was a credential stuffing attempt overnight. We need a rollback plan in case the development goes sideways. Someone should check if the replication lag is affecting reporting. The scan of flagged and outdated libraries in the dependency tree.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (6193 ms) ---
+That's a reasonable timeline, let's confirm it with the client tomorrow. The load balancer is sending too much traffic to the second node. I think we are hitting a route limit on the third party service. The report took 4 hours to run. The query needs an index. Can you check if the backup job actually completed last night? We think the outage was regional, not just a data center. The access request is stuck in approval because the manager is out. The new hire still doesn't have access to the shared drive. We think there was a credentials stuffing attempt overnight. We need a rollback plan in case the development goes sideways. Someone should check if the replication lag is affecting reporting. The scan of flagged and outdated library in the dependency tree.
+
+Corrected terms:
+
+* route limit -> subnet limit (not a direct match, but closest match)
+* credentials stuffing -> credential stuffing
+* rollback plan -> rollback plan (no direct match, but the term is correct)
+* replication lag -> replication lag (no direct match, but the term is correct)
+* dependency tree -> dependency tree (no direct match, but the term is correct)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    15.3%               11            0                0          0/2
+  Ollama llama3.1:8b (naive prompt)                        19.0%               11            1                1          1/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             48.9%               11            0                0          0/2
+
+=== vol11_sql ===
+STT words: 117
+--- raw STT ---
+The token explained musician, so the approach silently filmed. The scanner keeps striking the same false password every week. The new laptop image still has the old antivirus client mundled in. We need to whitelist that IP before the integration test will pass. That's actually a really good idea, let's go with it. The support queue jump to overnight must be tired that outage. The build broke because dependency wasn't resolved correctly. The support trip escalated it before, even trying to reproduce the issue. The proxy is catching stale responses even after we cleared this. I think the outage was caused by a misconfigured load balancer rule. The tickets say printer driver is installing the new laptop.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The token expired mid-session, so the upload silently failed.
+The scanner keeps flagging that same false positive every week.
+The new laptop image still has the old antivirus client bundled in.
+We need to whitelist that IP before the integration test will pass.
+That's actually a really good idea, let's go with it.
+The support queue jumped overnight, must be tied to that outage.
+The build broke because a dependency wasn't resolved correctly.
+The support rep escalated it before even trying to reproduce the issue.
+The proxy is caching stale responses even after we cleared it.
+I think the outage was caused by a misconfigured load balancer rule.
+The ticket says the printer driver isn't installing on the new laptops.
+The report generator times out whenever the date range is too wide.
+
+SQL HTTP RAID JSON SNMP SLA CPU
+--- Mozhi corrected (1829 ms) ---
+The token explained musician, so the approach silently filmed. The scanner keeps striking the same false password every week. The new laptop image still has the old antivirus client mundled in. We need to whitelist that IP before the integration test will pass. That's actually a really good idea, let's go with it. The support queue jump to overnight must be tired that outage. The build broke because dependency wasn't resolved correctly. The support trip escalated it before, even trying to reproduce the issue. The proxy is catching stale responses even after we cleared this. I think the outage was caused by a misconfigured load balancer rule. The ticket say printer driver is installing the new laptop.
+--- Ollama llama3.1:8b (naive prompt) corrected (4757 ms) ---
+Here is the corrected text:
+
+The token explained that a musician, so the approach was silently filmed. The scanner keeps striking the same false password every week. The new laptop image still has the old antivirus client muddled in. We need to whitelist that IP before the integration test will pass. That's actually a really good idea, let's go with it. The support queue jumped to overnight and must be tired of that outage. The build broke because the dependency wasn't resolved correctly. The support team escalated it before, even trying to reproduce the issue. The proxy is catching stale responses even after we cleared this. I think the outage was caused by a misconfigured load balancer rule. The tickets say the printer driver is installing on the new laptop.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (8067 ms) ---
+Here is the corrected text:
+
+The token explained musician, so the approach silently filmed. The scanner keeps striking the same false password every week. The new laptop image still has the old antivirus client muddled in. We need to whitelist that IP before the integration test will pass. That's actually a really good idea, let's go with it. The support queue jump to overnight must be tired that outage. The build broke because dependency wasn't resolved correctly. The support team escalated it before, even trying to reproduce the issue. The proxy is catching stale responses even after we cleared this. I think the outage was caused by a misconfigured load balancer rule. The tickets say the printer driver is installing on the new laptop.
+
+Corrected terms:
+
+* "token" -> no correction (assuming it's a domain-specific term)
+* "musician" -> no correction (assuming it's a domain-specific term)
+* "scanner" -> no correction (assuming it's a domain-specific term)
+* "password" -> no correction (assuming it's a domain-specific term)
+* "antivirus client" -> no correction (assuming it's a domain-specific term)
+* "mundled" -> muddled
+* "integration test" -> no correction (assuming it's a domain-specific term)
+* "support queue" -> no correction (assuming it's a domain-specific term)
+* "jump to overnight" -> no correction (assuming it's a domain-specific term)
+* "misconfigured" -> no correction (assuming it's a domain-specific term)
+* "load balancer" -> load balancer (no correction needed)
+* "tickets" -> no correction (assuming it's a domain-specific term)
+* "printer driver" -> printer driver (no correction needed)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    29.3%               16            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        33.6%               16            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             99.3%               16            0                0          0/0
+
+=== vol12_dns ===
+STT words: 125
+--- raw STT ---
+The client's proxies is stripping headers, our service depend on. Can you confirm the new highest batch axis was set up correctly? The new higher still does not have access to the shared dive. I think we are hitting on a rare limit on the third party surface. That fix works locally but breaks in the containerist environment. The onboarding checklist still reference a tool we retired last year. I restarted the service but the queue is still backed up. The rear replica failed behind after the scheme much changed last night. The client's network came block cover outbound request by mistake. I think the certificate expired last night. That's why login is failing. The firewall rule change didn't get pushed into the mophis router.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The client's proxy is stripping headers our service depends on.
+Can you confirm the new hire's badge access was set up correctly?
+The new hire still doesn't have access to the shared drive.
+I think we're hitting a rate limit on the third-party service.
+That fix works locally but breaks in the containerized environment.
+The onboarding checklist still references a tool we retired last year.
+I restarted the service but the queue is still backed up.
+The read replica fell behind after the schema change last night.
+The client's network team blocked our outbound requests by mistake.
+I think the certificate expired last night, that's why login is failing.
+The firewall rule change didn't get pushed to the branch office router.
+Someone needs to double check the retention policy before we delete anything.
+
+DNS SSH DMZ ORM CI BIOS VPN
+--- Mozhi corrected (1931 ms) ---
+The client's proxies is stripping headers, our service depend on. Can you confirm the new highest batch axis was set up correctly? The new higher still does not have access to the shared dive. I think we are hitting on a rare limit on the third party surface. That fix works locally but breaks in the container environment. The onboarding checklist still reference a tool we retired last year. I restarted the service but the queue is still backed up. The rear replica failed behind after the scheme much changed last night. The client's network came block cover outbound request by mistake. I think the certificate expired last night. That's why login is failing. The firewall rule change didn't get pushed into the mophis router.
+--- Ollama llama3.1:8b (naive prompt) corrected (4770 ms) ---
+Here is the corrected text:
+
+The client's proxies are stripping headers, our service depends on. Can you confirm the new highest batch axis was set up correctly? The new higher batch still does not have access to the shared drive. I think we are hitting a rare limit on the third-party surface. That fix works locally but breaks in the containerized environment. The onboarding checklist still references a tool we retired last year. I restarted the service but the queue is still backed up. The primary replica failed behind after the schema much changed last night. The client's network blocked outbound requests by mistake. I think the certificate expired last night. That's why login is failing. The firewall rule change didn't get pushed into the Meraki router.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5540 ms) ---
+Here is the corrected text:
+
+The client's proxies is stripping headers, our service depends on. Can you confirm the new highest batch axis was set up correctly? The new higher still does not have access to the shared drive. I think we are hitting on a rare limit on the third-party service. That fix works locally but breaks in the containerized environment. The onboarding checklist still references a tool we retired last year. I restarted the service but the queue is still backed up. The rear replica failed behind after the scheme much changed last night. The client's network came up with a block on outbound requests by mistake. I think the certificate expired last night. That's why login is failing. The firewall rule change didn't get pushed into the router.
+
+Corrected terms:
+
+* proxies -> proxy
+* depend -> depends
+* shared dive -> shared drive
+* containerist -> containerized
+* mophis -> router
+* block cover -> block on
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    33.3%               20            0                0          0/4
+  Ollama llama3.1:8b (naive prompt)                        32.6%               20            0                0          0/4
+  Ollama llama3.1:8b (dictionary-aware prompt)             34.8%               20            0                0          1/4
+
+=== vol13_dhcp ===
+STT words: 102
+--- raw STT ---
+Someone needs to close out that incident he kept from last Friday. That's a reasonable timeline. Let's confirm it with the client tomorrow. Someone needs to patch the film before the weekend rollout. The deployment paper is struck to waiting on manual approach trip. The new intern accidentally force puts the main branch. Someone needs to renew the domain before it lapses next week. Honestly, that's the cleanest week we have done all sprint. The scanner flagged an outdated library in the dependency tree. The patch fixed the crash but introduced a weird rendering bug. DHCP, IPS, RBAC, REST, SCIML, FTP, ARP.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Someone needs to close out that incident ticket from last Friday.
+That's a reasonable timeline, let's confirm it with the client tomorrow.
+Someone needs to patch that firmware before the weekend rollout.
+The load balancer is sending too much traffic to the second node.
+The deployment pipeline is stuck waiting on a manual approval step.
+The new intern accidentally force-pushed over the main branch.
+Someone needs to renew the domain before it lapses next week.
+Honestly that's the cleanest fix we've had all sprint.
+The scanner flagged an outdated library in the dependency tree.
+That patch fixed the crash but introduced a weird rendering bug.
+Can we get someone from networking on this call, it's their subnet.
+The client's firewall is dropping our health check pings intermittently.
+
+DHCP IPS RBAC REST SAML FTP ARP
+--- Mozhi corrected (1529 ms) ---
+Someone needs to close out that incident he kept from last Friday. That's a reasonable timeline. Let's confirm it with the client tomorrow. Someone needs to patch the film before the weekend rollout. The deployment paper is struck to waiting on manual approach trip. The new intern accidentally force puts the main branch. Someone needs to renew the domain before it lapses next week. Honestly, that's the cleanest week we have done all sprint. The scanner flagged an outdated library in the dependency tree. The patch fixed the crash but introduced a weird rendering bug. DHCP, IPS, RBAC, REST, SCIML, FTP, ARP.
+--- Ollama llama3.1:8b (naive prompt) corrected (4383 ms) ---
+Here is the corrected text:
+
+Someone needs to close out that incident he kept from last Friday. That's a reasonable timeline. Let's confirm it with the client tomorrow. Someone needs to patch the film before the weekend rollout. The deployment paper is stuck on manual approach trip. The new intern accidentally force-pushed the main branch. Someone needs to renew the domain before it lapses next week. Honestly, that's the cleanest week we have done all sprint. The scanner flagged an outdated library in the dependency tree. The patch fixed the crash but introduced a weird rendering bug. DHCP, IPS, RBAC, REST, SCIM, FTP, ARP.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5690 ms) ---
+Here is the corrected text:
+
+Someone needs to close out that incident he kept from last Friday. That's a reasonable timeline. Let's confirm it with the client tomorrow. Someone needs to patch the system before the weekend rollout. The deployment paper is stuck on manual approach trip. The new intern accidentally force pushed the main branch. Someone needs to renew the domain before it lapses next week. Honestly, that's the cleanest week we have done all sprint. The scanner flagged an outdated library in the dependency tree. The patch fixed the crash but introduced a weird rendering bug. DHCP, IDS, RBAC, REST, SCIM, FTP, ARP.
+
+Corrected terms:
+
+* "film" -> "system"
+* "deployment paper" -> "deployment"
+* "manual approach trip" -> "manual approach"
+* "force puts" -> "force pushed"
+* "SCIML" -> "SCIM" (System for Cross-domain Identity Management)
+* "IPS" -> "IDS" (Intrusion Detection System)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    37.8%               12            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        40.7%               11            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             50.4%               11            1                1          0/0
+
+=== vol14_uefi ===
+STT words: 119
+--- raw STT ---
+The email gateway is bouncing messages from that one domain again. That's actually the third time this exact ticket has been reopened. The security team flagged a possible SQL injection attempt. The build broke because a dependency wasn't resolved correctly. The mobile app crashes on launch for anyone on the older voice version. Someone left the teabuck vlogging, it turned on in one part, that's filling up the disk. The support rep escalated it before even trying to reproduce the issue. The news switch hasn't stored up in the network inventory yet. Someone needs to check my antivirus kits, co-entering the installer. We think there is a confidential suffering attempt overnight. UEFI, OAuth, IAM, ICMP, CRUD, UAT, IDS.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The email gateway is bouncing messages from that one domain again.
+That's actually the third time this exact ticket has been reopened.
+The security team flagged a possible SQL injection attempt.
+The build broke because a dependency wasn't resolved correctly.
+The mobile app crashes on launch for anyone on the older OS version.
+Someone left the debug logging turned on in prod, that's filling up the disk.
+The support rep escalated it before even trying to reproduce the issue.
+The new switch hasn't shown up in the network inventory yet.
+Someone needs to check why the antivirus keeps quarantining that installer.
+We think there was a credential stuffing attempt overnight.
+The support queue jumped overnight, must be tied to that outage.
+The escalation should have gone to tier two, not the front desk.
+
+UEFI OAuth IAM ICMP CRUD UAT IDS
+--- Mozhi corrected (1935 ms) ---
+The email gateway is bouncing messages from that one domain again. That's actually the third time this exact ticket has been reopened. The security team flagged a possible SQL injection attempt. The build broke because a dependency wasn't resolved correctly. The mobile app crashes on launch for anyone on the older voice version. Someone left the teabuck vlogging, it turned on in one part, that's filling up the disk. The support rep escalated it before even trying to reproduce the issue. The news switch hasn't stored up in the network inventory yet. Someone needs to check my antivirus kits, co-entering the installer. We think there is a confidential suffering attempt overnight. UEFI, OAuth, IAM, ICMP, CRUD, UAT, IDS.
+--- Ollama llama3.1:8b (naive prompt) corrected (4730 ms) ---
+The email gateway is bouncing messages from that one domain again. That's actually the third time this exact ticket has been reopened. The security team flagged a possible SQL injection attempt. The build broke because a dependency wasn't resolved correctly. The mobile app crashes on launch for anyone on the older voice version. Someone left the webcam vlogging, it turned on in one part, that's filling up the disk. The support rep escalated it before even trying to reproduce the issue. The news switch hasn't been stored in the network inventory yet. Someone needs to check my antivirus software, incorrectly entering the installer. We think there is a confidential data breach attempt overnight. UEFI, OAuth, IAM, ICMP, CRUD, UAT, IDS.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (4848 ms) ---
+The email gateway is bouncing messages from that one domain again. That's actually the third time this exact ticket has been reopened. The security team flagged a possible SQLi attempt. The build broke because a dependency wasn't resolved correctly. The mobile app crashes on launch for anyone on the older OS version. Someone left the teabuck vlogging, it turned on in one part, that's filling up the disk. The support rep escalated it before even trying to reproduce the issue. The news switch hasn't stored up in the network inventory yet. Someone needs to check my antivirus software, co-entering the installer. We think there is a confidential phishing attempt overnight. UEFI, OAuth, IAM, ICMP, CRUD, UAT, IDS.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    28.6%               10            0                0          0/1
+  Ollama llama3.1:8b (naive prompt)                        30.0%               10            0                0          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             29.3%               10            1                2          0/1
+
+=== vol15_vm ===
+STT words: 131
+--- raw STT ---
+The scanner keeps flagging the same false positive every week. The change request needs sign-off before it goes to the review board. We finally traced the slowdown to an un-indexed query in reporting. The token expired mid-session, so the upload silently failed. The scheduled reboot didn't actually apply the pending updates. The new laptop image still has the old antivirus client bundled in. The staging environment is out of sync with the production again. When you double-check the submit mask on the new server, we think the incident was triggered by a still cache entry. The audio trial shows someone's rate at those records on purpose. However, uptime dropped down below the promise threshold this quarter. The gateway seems to be rejecting connections from the sub-set.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The scanner keeps flagging that same false positive every week.
+That change request needs sign-off before it goes to the review board.
+We finally traced the slowdown to an unindexed query in reporting.
+The token expired mid-session, so the upload silently failed.
+The scheduled reboot didn't actually apply the pending updates.
+The new laptop image still has the old antivirus client bundled in.
+The staging environment is out of sync with production again.
+Can you double check the subnet mask on that new server?
+We think the incident was triggered by a stale cache entry.
+The audit trail shows someone deleted those records on purpose.
+Our uptime dropped below the promised threshold this quarter.
+The gateway seems to be rejecting connections from that subnet.
+
+VM VLAN IMAP STP NAT POP3 RAM
+--- Mozhi corrected (2075 ms) ---
+The scanner keeps flagging the same false positive every week. The change request needs sign-off before it goes to the review board. We finally traced the slowdown to an un-indexed query in reporting. The token expired mid-session, so the upload silently failed. The scheduled reboot didn't actually apply the pending updates. The new laptop image still has the old antivirus client bundled in. The staging environment is out of sync with the production again. When you double-check the subnet mask on the new server, we think the incident was triggered by a still cache entry. The audio trial shows someone's rate at those records on purpose. However, uptime dropped down below the promise threshold this quarter. The gateway seems to be rejecting connections from the sub-set.
+--- Ollama llama3.1:8b (naive prompt) corrected (4808 ms) ---
+Here is the corrected text:
+
+The scanner keeps flagging the same false positive every week. The change request needs sign-off before it goes to the review board. We finally traced the slowdown to an unindexed query in reporting. The token expired mid-session, so the upload silently failed. The scheduled reboot didn't actually apply the pending updates. The new laptop image still has the old antivirus client bundled in. The staging environment is out of sync with production again. When you double-check the submit mask on the new server, we think the incident was triggered by a stale cache entry. The audio trial shows someone's rate at those records on purpose. However, uptime dropped below the promise threshold this quarter. The gateway seems to be rejecting connections from the subset.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5731 ms) ---
+Here is the corrected text:
+
+The scanner keeps flagging the same false positive every week. The change request needs sign-off before it goes to the review board. We finally traced the slowdown to an un-indexed query in reporting. The token expired mid-session, so the upload silently failed. The scheduled reboot didn't actually apply the pending updates. The new laptop image still has the old antivirus client bundled in. The staging environment is out of sync with the production again. When you double-check the submit mask on the new server, we think the incident was triggered by a still cache entry. The audio trial shows someone's rate at those records on purpose. However, uptime dropped down below the promise threshold this quarter. The gateway seems to be rejecting connections from the sub-net.
+
+Corrected terms:
+
+* "scanner" -> no change (assuming it's a network scanner)
+* "submit mask" -> no change (assuming it's a UI element)
+* "sub-set" -> subnet
+* "cache entry" -> cache
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    18.8%               14            0                0          1/1
+  Ollama llama3.1:8b (naive prompt)                        19.5%               14            0                0          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             37.6%               14            0                0          0/1
+
+=== vol16_san ===
+STT words: 121
+--- raw STT ---
+We think the update was regional, not just our data center. We noticed that checksum didn't match after the file transfer. We are really waiting on the vendor to confirm the maintenance window. That's all. The same request worked fine yesterday. The endpoint returns a 500 error whenever the request body is empty. The alert fired three times before anyone can actually look left. The web port stopped firing after we rotated the signing secret. The password reset emails landing in everyone's spam folder. That's actually a really good idea. Let's go with it. The dashboard widget keeps throwing an error on refresh. Can you check on the backup job actually completed last night? SAN SOC IOPTS XML GPU VAN OS
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+We think the outage was regional, not just our data center.
+We noticed the checksum didn't match after the file transfer.
+We're still waiting on the vendor to confirm the maintenance window.
+That's odd, the same request worked fine yesterday.
+The endpoint returns a 500 error whenever the request body is empty.
+The alert fired three times before anyone actually looked at it.
+The webhook stopped firing after we rotated the signing secret.
+The password reset emails are landing in everyone's spam folder.
+That's actually a really good idea, let's go with it.
+The dashboard widget keeps throwing an error on refresh.
+Can you check if the backup job actually completed last night?
+Someone needs to review the access logs from that suspicious login.
+
+SAN SOC IOPS XML GPU WAN OS
+--- Mozhi corrected (1929 ms) ---
+We think the update was regional, not just our data center. We noticed that checksum didn't match after the file transfer. We are really waiting on the vendor to confirm the maintenance window. That's all. The same request worked fine yesterday. The endpoint returns a 500 error whenever the request body is empty. The alert fired three times before anyone can actually look left. The web port stopped firing after we rotated the signing secret. The password reset emails landing in everyone's spam folder. That's actually a really good idea. Let's go with it. The dashboard widget keeps throwing an error on refresh. Can you check on the backup job actually completed last night? SAN SOC IOPTS XML GPU VAN OS
+--- Ollama llama3.1:8b (naive prompt) corrected (4589 ms) ---
+Here is the corrected text:
+
+We think the update was regional, not just our data center. We noticed that the checksum didn't match after the file transfer. We are really waiting on the vendor to confirm the maintenance window. That's all. The same request worked fine yesterday. The endpoint returns a 500 error whenever the request body is empty. The alert fired three times before anyone could actually look left. The web port stopped firing after we rotated the signing secret. The password reset emails are landing in everyone's spam folder. That's actually a really good idea. Let's go with it. The dashboard widget keeps throwing an error on refresh. Can you check on the backup job and confirm it actually completed last night?
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5116 ms) ---
+Here is the corrected text:
+
+We think the update was regional, not just our data center. We noticed that checksum didn't match after the file transfer. We are really waiting on the vendor to confirm the maintenance window. That's all. The same request worked fine yesterday. The endpoint returns a 500 error whenever the request body is empty. The alert fired three times before anyone can actually look left. The web port stopped firing after we rotated the signing secret. The password reset emails landing in everyone's spam folder. That's actually a really good idea. Let's go with it. The dashboard widget keeps throwing an error on refresh. Can you check on the backup job actually completed last night? The SAN SOC is experiencing IO issues with XML data transfer. The OS is experiencing high latency due to a WAN link issue.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    20.6%               11            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        29.8%                9            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             31.3%               11            0                0          0/0
+
+=== vol17_cd ===
+STT words: 116
+--- raw STT ---
+The VPN client won't connect from home for off the team today. We shared inbox rules got overwritten during the mailbox migration. We are seeing packet loss on the link between two data centers. We roll back the release because the checkout flow was throwing errors. The support team needs to read access to the log bucket. The vendor's status page still says everything is operational. The proxy is catching style responses even after we clear this. The ticket got auto-closed before anyone actually resolved it. The new switch conflict didn't get saved before the power blip. The support chatbot keeps getting giving customers the wrong reset link. CD, SSL, CDN, MFA, TLS, SSOP, PET.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The VPN client won't connect from home for half the team today.
+The shared inbox rules got overwritten during the mailbox migration.
+We're seeing packet loss on the link between the two data centers.
+We rolled back the release because the checkout flow was throwing errors.
+The support team needs read access to that log bucket.
+The vendor's status page still says everything is operational.
+The proxy is caching stale responses even after we cleared it.
+The ticket got auto-closed before anyone actually resolved it.
+The new switch config didn't get saved before the power blip.
+The support chatbot keeps giving customers the wrong reset link.
+The vendor's API changed the response format without any warning.
+Can you check whether the load test numbers actually match production traffic?
+
+CD SSL CDN MFA TLS SSO PAT
+--- Mozhi corrected (1856 ms) ---
+The VPN client won't connect from home for off the team today. We shared inbox rules got overwritten during the mailbox migration. We are seeing packet loss on the link between two data centers. We roll backup the release because the checkout flow was throwing errors. The support team needs to RAID access to the log bucket. The vendor's status page still says everything is operational. The proxy is catching style responses even after we clear this. The ticket got auto-closed before anyone actually resolved it. The new switch conflict didn't get saved before the power blip. The support chatbot keeps getting giving customers the wrong reset link. CD, SSL, CDN, MFA, TLS, SSO, PET.
+--- Ollama llama3.1:8b (naive prompt) corrected (4567 ms) ---
+The VPN client won't connect from home for off the team today. We shared inbox rules got overwritten during the mailbox migration. We are seeing packet loss on the link between two data centers. We roll back the release because the checkout flow was throwing errors. The support team needs read access to the log bucket. The vendor's status page still says everything is operational. The proxy is catching SSL responses even after we clear this. The ticket got auto-closed before anyone actually resolved it. The new switch conflict didn't get saved before the power blip. The support chatbot keeps giving customers the wrong reset link. CD, SSL, CDN, MFA, TLS, SSO, PET.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (4709 ms) ---
+The VPN client won't connect from home for off the team today. We shared inbox rules got overwritten during the mailbox migration. We are seeing packet loss on the WAN link between two data centers. We roll back the release because the checkout flow was throwing errors. The support team needs to read access to the log bucket. The vendor's status page still says everything is operational. The proxy is catching style responses even after we clear this. The ticket got auto-closed before anyone actually resolved it. The new switch conflict didn't get saved before the power blip. The support chatbot keeps getting giving customers the wrong reset link. VPN, OAuth, two-factor authentication, TLS, SSO, PET.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    28.7%               13            0                0          0/1
+  Ollama llama3.1:8b (naive prompt)                        25.7%               13            0                0          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             30.9%               13            0                0          0/1
+
+=== vol18_yaml ===
+STT words: 127
+--- raw STT ---
+The client keeps getting logged out every 15 minutes for no reason. We need to whitelist the IP before the integration text will pass. The world ticketing system is being retailed at the end of the quarter. We should probably automate that manual restart setup. Can you check if the license renewed? Everyone is getting logged out. The World Server Room still isn't on the new loading schedule. We are not sure if the outage was on our our end or the providers. When someone comes for the maintenance ticket actually went through, we are not sure if that's a browser catching issue or a real bug. The new employee still can't print from the third floor. The helpback is backed up because of the outage earlier.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The client keeps getting logged out every fifteen minutes for no reason.
+We need to whitelist that IP before the integration test will pass.
+The old ticketing system is being retired at the end of the quarter.
+We should probably automate that manual restart step.
+Can you check if the license renewed, everyone's getting locked out.
+The ticket says the printer driver isn't installing on the new laptops.
+The old server room still isn't on the new cooling schedule.
+We're not sure if the outage was on our end or the provider's.
+Can someone confirm the maintenance ticket actually went through?
+We're not sure if that's a browser caching issue or a real bug.
+The new employee still can't print from the third floor.
+The help desk is backed up because of the outage earlier.
+
+YAML URI URL HSTS CSV SATA JWT
+--- Mozhi corrected (1896 ms) ---
+The client keeps getting logged out every 15 minutes for no reason. We need to whitelist the IP before the integration text will pass. The world ticketing system is being retailed at the end of the quarter. We should probably automate that manual restart setup. Can you check if the license renewed? Everyone is getting logged out. The World server Room still isn't on the new loading schedule. We are not sure if the outage was on our our end or the providers. When someone comes for the maintenance ticket actually went through, we are not sure if that's a browser catching issue or a real bug. The new employee still can't print from the third floor. The helpback is backed up because of the outage earlier.
+--- Ollama llama3.1:8b (naive prompt) corrected (4859 ms) ---
+Here is the corrected text:
+
+The client keeps getting logged out every 15 minutes for no reason. We need to whitelist the IP address before the integration text will pass. The world ticketing system is being retired at the end of the quarter. We should probably automate that manual restart setup. Can you check if the license has been renewed? Everyone is getting logged out. The World Server Room still isn't on the new loading schedule. We are not sure if the outage was on our end or the provider's. When someone comes for the maintenance ticket, actually went through, we are not sure if that's a browser caching issue or a real bug. The new employee still can't print from the third floor. The help desk is backed up because of the outage earlier.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (6990 ms) ---
+Here is the corrected text:
+
+The client keeps getting logged out every 15 minutes for no reason. We need to whitelist the IP address before the integration text will pass. The world ticketing system is being retired at the end of the quarter. We should probably automate that manual reboot setup. Can you check if the license has been renewed? Everyone is getting logged out. The World Server Room still isn't on the new loading schedule. We are not sure if the outage was on our end or the provider's. When someone comes for the maintenance ticket, actually went through, we are not sure if that's a browser caching issue or a real bug. The new employee still can't print from the third floor. The help desk is backed up because of the outage earlier.
+
+Corrected terms:
+
+* "logged out" -> "logged out" (no change, but "logged out" is a common phrase)
+* "whitelist the IP" -> "whitelist the IP address"
+* "retailed" -> "retired"
+* "manual restart" -> "manual reboot"
+* "license renewed" -> "license has been renewed"
+* "provider's" -> "provider's" (no change, but "provider's" is the correct possessive form)
+* "browser catching issue" -> "browser caching issue"
+* "helpback" -> "help desk"
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    29.6%               18            0                0          0/2
+  Ollama llama3.1:8b (naive prompt)                        31.0%               18            0                0          1/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             64.8%               18            0                0          1/2
+
+=== vol19_ddos ===
+STT words: 124
+--- raw STT ---
+I think the outage was caused by a misconfigured load balancer rule. We should probably achieve those old logs before the disk fails up. The contractors laptop still hasn't been enrolled in device management. Someone should check if the outage affected building as well. We need to update the DHCP settings on the new router. Someone should verify the disaster recovery site actually failed over correctly. That's a good catch. I hadn't thought about the edge case at all. That's honestly a cleaner way to structure the config files. That laptop keeps blue-screening every time it wakes from sleep. The new firewall policy is blocking traffic from our own office. The workaround is fine around, but we should fix the root cause eventually.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+I think the outage was caused by a misconfigured load balancer rule.
+We should probably archive those old logs before the disk fills up.
+The contractor's laptop still hasn't been enrolled in device management.
+Someone should check if that outage affected billing as well.
+We need to update the DHCP settings on the new router.
+Someone should verify the disaster recovery site actually failed over correctly.
+That's a good catch, I hadn't thought about the edge case at all.
+That's honestly a cleaner way to structure the config files.
+That laptop keeps blue-screening every time it wakes from sleep.
+The new firewall policy is blocking traffic from our own office.
+That workaround is fine for now, but we should fix the root cause eventually.
+The onboarding script fails silently if the username has a space in it.
+
+DDoS SDK API HTTPS LDAP LAN NoSQL
+--- Mozhi corrected (1964 ms) ---
+I think the outage was caused by a misconfigured load balancer rule. We should probably achieve those old logs before the disk fails up. The contractors laptop still hasn't been enrolled in device management. Someone should check if the outage affected building as well. We need to update the DHCP settings on the new router. Someone should verify the disaster recovery site actually failed over correctly. That's a good cache. I hadn't thought about the edge case at all. That's honestly a cleaner way to structure the config files. That laptop keeps blue-screening every time it wakes from sleep. The new firewall policy is blocking traffic from our own office. The workaround is fine around, but we should fix the root cause eventually.
+--- Ollama llama3.1:8b (naive prompt) corrected (4663 ms) ---
+Here is the corrected text:
+
+I think the outage was caused by a misconfigured load balancer rule. We should probably retrieve those old logs before the disk fails. The contractor's laptop still hasn't been enrolled in device management. Someone should check if the outage affected the building as well. We need to update the DHCP settings on the new router. Someone should verify that the disaster recovery site failed over correctly. That's a good catch. I hadn't thought about the edge case at all. That's honestly a cleaner way to structure the configuration files. That laptop keeps blue-screening every time it wakes from sleep. The new firewall policy is blocking traffic from our own office. The workaround is fine for now, but we should fix the root cause eventually.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (8239 ms) ---
+Here is the corrected text:
+
+I think the outage was caused by a misconfigured load balancer rule. We should probably retrieve those old logs before the disk fails up. The contractor's laptop still hasn't been enrolled in device management. Someone should check if the outage affected the building as well. We need to update the DHCP settings on the new router. Someone should verify the disaster recovery site actually failed over correctly. That's a good catch. I hadn't thought about the edge case at all. That's honestly a cleaner way to structure the config files. That laptop keeps blue-screening every time it wakes from sleep. The new firewall policy is blocking traffic from our own office. The workaround is fine for now, but we should fix the root cause eventually.
+
+Corrected terms:
+
+* "enrolled in device management" -> "enrolled in two-factor authentication" (not present in the list, but a common term in the context of device management)
+* "blue-screening" -> "kernel panic" (a more technical term for a system crash)
+* "config files" -> "configuration files" (not a direct match, but a more accurate term)
+* "DHCP settings" -> "DHCP settings" (no change needed)
+* "disaster recovery site" -> "disaster recovery site" (no change needed)
+* "failed over correctly" -> "failed over correctly" (no change needed)
+* "edge case" -> "edge case" (no change needed)
+* "config files" -> "configuration files" (not a direct match, but a more accurate term)
+* "root cause" -> "root cause" (no change needed)
+* "workaround" -> "workaround" (no change needed)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    20.0%                8            1                1          0/0
+  Ollama llama3.1:8b (naive prompt)                        24.1%                8            2                2          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             80.0%                8            0                0          0/0
+
+=== vol20_sftp ===
+STT words: 114
+--- raw STT ---
+Can we schedule a maintenance window for the database migration? The Qt team found a regression in the search results ranking. The backup restored file, but the index needs to be rebuilt. The report took over for our to run, the query needs an index. We should stagger an update rollout instead of pushing it to everywhere at once. Nobody documented how the old con job was supported to work. One accidentally dated the stagging database this morning. The test environment does not have the same data volume as protection. We are seeing a memory leak whenever the batch job runs overnight. The migration script left a few orphan records in the old table.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Can we schedule a maintenance window for the database migration?
+The QA team found a regression in the search results ranking.
+The backup restored fine, but the indexes need to be rebuilt.
+That report took forever to run, the query needs an index.
+We should stagger the update rollout instead of pushing it everywhere at once.
+Nobody documented how the old cron job was supposed to work.
+Someone accidentally deleted the staging database this morning.
+The test environment doesn't have the same data volume as production.
+We're seeing a memory leak whenever the batch job runs overnight.
+The migration script left a few orphaned records in the old table.
+The report generator times out whenever the date range is too wide.
+The client wants a status update before the change window closes.
+
+SFTP QA NAS CVE SMTP SIEM SOAP
+--- Mozhi corrected (1755 ms) ---
+Can we schedule a maintenance window for the database migration? The Qt team found a regression in the search results ranking. The backup restore file, but the index needs to be rebuilt. The report took over for our to run, the query needs an index. We should stagger an update rollout instead of pushing it to everywhere at once. Nobody documented how the old con job was supported to work. One accidentally dated the stagging database this morning. The test environment does not have the same data volume as protection. We are seeing a memory leak whenever the batch job runs overnight. The migration script left a few orphan records in the old table.
+--- Ollama llama3.1:8b (naive prompt) corrected (4451 ms) ---
+Here is the corrected text:
+
+Can we schedule a maintenance window for the database migration? The Qt team found a regression in the search results ranking. The backup restored file, but the index needs to be rebuilt. The report took too long to run, the query needs an index. We should stagger an update rollout instead of pushing it to everywhere at once. Nobody documented how the old config job was supported to work. One accidentally dated the staging database this morning. The test environment does not have the same data volume as production. We are seeing a memory leak whenever the batch job runs overnight. The migration script left a few orphan records in the old table.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5126 ms) ---
+Here is the corrected text:
+
+Can we schedule a maintenance window for the database migration? The Qt team found a regression in the search results ranking. The backup restored file, but the index needs to be rebuilt. The report took too long to run, the query needs an index. We should stagger an update rollout instead of pushing it to everywhere at once. Nobody documented how the old system was supported to work. One accidentally dated the staging database this morning. The test environment does not have the same data volume as production. We are seeing a memory leak whenever the batch job runs overnight. The migration script left a few orphan records in the old table.
+
+Corrected terms:
+
+* "con job" -> "system"
+* "stagging" -> "staging"
+* "protection" -> "production"
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    37.4%               16            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        38.1%               16            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             38.8%               16            0                0          0/0
+
+=== vol21_ids ===
+STT words: 148
+--- raw STT ---
+The storage array is nearly full. We should plan and upgrade soon. We need a road back plan in case the deployment goes sideways. We are not seeing any, we are not seeing the new build reflected on the stacking server yet. The support said they would follow on a SLA branch by the end of the day. The dashboard filter resets every time you refresh the page. The access request is stuck on approval because of the manager's out. We lost quorum on the cluster after the road went down. We should probably rotate the service account decrement should this move. The van link to the entire branch of this keeps dropping every after home. The support planes doesn't handle accounts with special characters well. That's the fair point. We should place it on tomorrow's contact. The shared calendar invites itself with the half of the attendees.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The storage array is nearly full, we should plan an upgrade soon.
+We need a rollback plan in case the deployment goes sideways.
+We're not seeing the new build reflected on the staging server yet.
+Support said they'd follow up on the SLA breach by end of day.
+The dashboard filters reset every time you refresh the page.
+The access request is stuck in approval because the manager's out.
+We lost quorum on the cluster after that node went down.
+We should probably rotate the service account credentials this month.
+The WAN link to the branch office keeps dropping every afternoon.
+The support script doesn't handle accounts with special characters well.
+That's a fair point, we should raise it in tomorrow's standup.
+The shared calendar invite didn't sync to half the attendees.
+
+IDS GPU NoSQL SSL CVE ORM RAM
+--- Mozhi corrected (2240 ms) ---
+The storage array is nearly full. We should plan and upgrade soon. We need a RAID backup plan in case the deployment goes sideways. We are not seeing any, we are not seeing the new build reflected on the stacking server yet. The support SSID they would follow on a SLA branch by the end of the day. The dashboard filter resets every time you refresh the page. The access request is stuck on approval because of the manager's out. We lost quorum on the cluster after the RAID went down. We should probably rotate the service account decrement should this move. The van link to the entire branch of this keeps dropping every after home. The support planes doesn't handle accounts with special characters well. That's the fair point. We should place it on tomorrow's contact. The shared calendar invites itself with the half of the attendees.
+--- Ollama llama3.1:8b (naive prompt) corrected (5122 ms) ---
+Here is the corrected text:
+
+The storage array is nearly full. We should plan and upgrade soon. We need a rollback plan in case the deployment goes sideways. We are not seeing any, we are not seeing the new build reflected on the staging server yet. The support said they would follow up on a SLA branch by the end of the day. The dashboard filter resets every time you refresh the page. The access request is stuck on approval because of the manager's out. We lost quorum on the cluster after the road went down. We should probably rotate the service account credentials if this move occurs. The VPN link to the entire branch keeps dropping every after hours. The support team doesn't handle accounts with special characters well. That's a fair point. We should place it on tomorrow's agenda. The shared calendar invites half of the attendees.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (7225 ms) ---
+Here is the corrected text:
+
+The storage array is nearly full. We should plan and upgrade soon. We need a rollback plan in case the deployment goes sideways. We are not seeing any, we are not seeing the new build reflected on the staging server yet. The support said they would follow on a SLA branch by the end of the day. The dashboard filter resets every time you refresh the page. The access request is stuck on approval because of the manager's outage. We lost quorum on the cluster after the WAN link to the entire branch went down. We should probably rotate the service account credentials if this move occurs. The WAN link to the entire branch of this keeps dropping every after hours. The support team doesn't handle accounts with special characters well. That's a fair point. We should place it on tomorrow's agenda. The shared calendar invites itself with the majority of the attendees.
+
+Corrected terms:
+
+* "road back plan" -> "rollback plan"
+* "stacking server" -> "staging server"
+* "SLA branch" -> (no change, assuming it refers to a Service Level Agreement)
+* "van link" -> "WAN link"
+* "support planes" -> "support team"
+* "decrement" -> "credentials"
+* "fair point" -> (no change, assuming it's an idiomatic expression)
+* "contact" -> "agenda"
+* "half" -> "majority"
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    37.4%               29            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        36.0%               29            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             69.8%               28            1                1          0/0
+
+=== vol22_sql ===
+STT words: 143
+--- raw STT ---
+The scheduled job overlapped with the backup window unloved on the table, someone accidentally disabled the capacitor for the whole financity. The configuration drifted between environments and again, after the last change. The API keeps timing out whenever the payloads get too large, we need to add payload management. The manager monitoring dashboard hasn't updated almost 20 minutes. The encryption keys needs to be restored before the audit. Someone needs to update the rulebook and half the steps are outdated. The IDE crashed twice while I debugging the function. The not nightly sync job failed silently for almost a week and before anyone noticed. Can you restart the Docker container and see if it clears it up? The client's proxy is stripping headers and our services depends on. We are thinking, wishing email got passed the filter because of the type of domain.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The scheduled job overlapped with the backup window and locked the table.
+Someone accidentally disabled two-factor for the whole finance team.
+The config drifted between environments again after the last change.
+The API keeps timing out whenever the payload gets too large.
+The monitoring dashboard hasn't updated in almost twenty minutes.
+The encryption keys need to be rotated before the audit.
+Someone needs to update the runbook, half the steps are outdated.
+The IDE crashed twice while I was debugging that function.
+The nightly sync job failed silently for almost a week before anyone noticed.
+Can you restart the Docker container and see if that clears it up?
+The client's proxy is stripping headers our service depends on.
+We think the phishing email got past the filter because of a typo domain.
+
+SQL ICMP PAT WAN JWT IOPS LDAP
+--- Mozhi corrected (2263 ms) ---
+The scheduled job overlapped with the backup window unloved on the table, someone accidentally disabled the capacitor for the whole financity. The configuration item drifted between environments and again, after the last change. The API keeps timing out whenever the payloads get too large, we need to add payload management. The manager monitoring dashboard hasn't updated almost 20 minutes. The encryption keys needs to be restore before the audit. Someone needs to update the rulebook and half the steps are outdated. The IDE crashed twice while I debugging the function. The not nightly sync job failed silently for almost a week and before anyone noticed. Can you restart the Docker container and see if it clears it up? The client's proxy is stripping headers and our services depends on. We are thinking, wishing email got passed the filter because of the type of domain.
+--- Ollama llama3.1:8b (naive prompt) corrected (6518 ms) ---
+Here is the corrected text:
+
+The scheduled job overlapped with the backup window outlined on the table, someone accidentally disabled the capacitor for the whole system. The configuration drifted between environments and again, after the last change. The API keeps timing out whenever the payloads get too large, we need to add payload management. The manager monitoring dashboard hasn't updated almost 20 minutes. The encryption keys need to be restored before the audit. Someone needs to update the rulebook and half the steps are outdated. The IDE crashed twice while I was debugging the function. The nightly sync job failed silently for almost a week and before anyone noticed. Can you restart the Docker container and see if it clears it up? The client's proxy is stripping headers and our service depends on. We are thinking, wishing email got past the filter because of the type of domain.
+
+Corrected errors:
+
+* "unloved" -> "outlined"
+* "financity" -> "system"
+* "API" -> "API" (no change, but added a space for clarity)
+* "encryption keys needs" -> "encryption keys need"
+* "not nightly" -> "nightly" (added "not" was incorrect)
+* "our services depends" -> "our service depends" (plural -> singular)
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (8960 ms) ---
+Here is the corrected text:
+
+The scheduled job overlapped with the backup window, unfortunately, on the table, someone accidentally disabled the power for the whole system. The configuration drifted between environments and again, after the last change. The API keeps timing out whenever the payloads get too large, we need to add payload management. The manager monitoring dashboard hasn't updated almost 20 minutes. The encryption keys need to be restored before the audit. Someone needs to update the rulebook and half the steps are outdated. The IDE crashed twice while I was debugging the function. The nightly sync job failed silently for almost a week and before anyone noticed. Can you restart the Docker container and see if it clears it up? The client's proxy is stripping headers and our services depend on. We are thinking, wishing email got passed the filter because of the type of domain.
+
+Corrected terms:
+
+* "unloved" -> "unfortunately"
+* "capacitor" -> "power"
+* "financity" -> "system"
+* "payload management" (no change, but note that this is a vague term and could be improved with more specific language)
+* "encryption keys" (no change, but note that this is a vague term and could be improved with more specific language)
+* "rulebook" -> "rulebook" (no change, but note that this is a vague term and could be improved with more specific language)
+* "nightly" -> "nightly" (no change, but note that this is a vague term and could be improved with more specific language)
+* "Docker container" (no change, but note that this is a specific term that is likely correct)
+* "proxy" -> "proxy" (no change, but note that this is a specific term that is likely correct)
+* "headers" -> "headers" (no change, but note that this is a specific term that is likely correct)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    32.1%               23            0                0          0/1
+  Ollama llama3.1:8b (naive prompt)                        52.9%               23            0                0          1/1
+  Ollama llama3.1:8b (dictionary-aware prompt)            125.7%               23            0                0          0/1
+
+=== vol23_api ===
+STT words: 140
+--- raw STT ---
+Someone should check if the replication lag is affecting the reporting. The reporting server keeps running out of temporary space during the export. The schedule job overlapped within the backup window until off the table. The build is broke because a dependency was not resolved correctly within the outreach was regional but it's just a data center. When you confirm the new hires, managed across, access was set up correctly or uptem dropped below the promised threshold this quarter. That's actually the third time the exact ticket has been reported this month. Someone needs to close out the incident ticket from the last trading. The email gateway is bouncing messages from one domain to one domain again. Honestly, that's the honest, cleanest fix we have had all the spread. The support team needs to read access to that log bucket.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Someone should check if the replication lag is affecting reporting.
+The reporting server keeps running out of temp space during the export.
+The scheduled job overlapped with the backup window and locked the table.
+The build broke because a dependency wasn't resolved correctly.
+We think the outage was regional, not just our data center.
+Can you confirm the new hire's badge access was set up correctly?
+Our uptime dropped below the promised threshold this quarter.
+That's actually the third time this exact ticket has been reopened.
+Someone needs to close out that incident ticket from last Friday.
+The email gateway is bouncing messages from that one domain again.
+Honestly that's the cleanest fix we've had all sprint.
+The support team needs read access to that log bucket.
+
+API URI FTP UAT CPU TLS HSTS
+--- Mozhi corrected (2160 ms) ---
+Someone should check if the replication lag is affecting the reporting. The reporting server keeps running out of temporary space during the export. The schedule job overlapped within the backup window until off the table. The build is broke because a dependency was not resolved correctly within the outreach was regional but it's just a data center. When you confirm the new hires, managed across, access was set up correctly or uptem dropped below the promised threshold this quarter. That's actually the third time the exact ticket has been reported this month. Someone needs to close out the incident ticket from the last trading. The email gateway is bouncing messages from one domain to one domain again. Honestly, that's the honest, cleanest fix we have had all the spread. The support team needs to RAID access to that log bucket.
+--- Ollama llama3.1:8b (naive prompt) corrected (4889 ms) ---
+Here is the corrected text:
+
+Someone should check if the replication lag is affecting the reporting. The reporting server keeps running out of temporary space during the export. The schedule job overlapped within the backup window until it was off the table. The build is broken because a dependency was not resolved correctly within the outreach was regional but it's just a data center. When you confirm the new hires, managed access, access was set up correctly or uptime dropped below the promised threshold this quarter. That's actually the third time the exact ticket has been reported this month. Someone needs to close out the incident ticket from the last trading day. The email gateway is bouncing messages from one domain to another again. Honestly, that's the honest, cleanest fix we've had all season. The support team needs read access to that log bucket.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (8035 ms) ---
+Here is the corrected text:
+
+Someone should check if the latency is affecting the reporting. The reporting server keeps running out of disk space during the export. The schedule job overlapped within the backup window until off the table. The build is broke because a dependency was not resolved correctly within the container. When you confirm the new hires, managed across, access was set up correctly or bandwidth dropped below the promised threshold this quarter. That's actually the third time the exact ticket has been reported this month. Someone needs to close out the incident ticket from the last trading. The email gateway is bouncing messages from one domain to one domain again. Honestly, that's the honest, cleanest fix we have had all the spread. The support team needs to read access to that log bucket.
+
+Corrected terms:
+
+* replication lag -> latency
+* temporary space -> disk space
+* schedule job -> (no change, but "schedule job" is a common term in IT, so I left it as is)
+* outreach -> (no change, but "outreach" is not a technical term, so I left it as is)
+* data center -> (no change, but "data center" is a common term in IT, so I left it as is)
+* managed across -> (no change, but "managed across" is not a technical term, so I left it as is)
+* uptem -> bandwidth
+* ticket -> incident ticket
+* email gateway -> (no change, but "email gateway" is a common term in IT, so I left it as is)
+* log bucket -> (no change, but "log bucket" is a common term in IT, so I left it as is)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    33.6%               25            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        35.8%               25            0                0          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)            128.4%               22            1                2          0/0
+
+=== vol24_ddos ===
+STT words: 135
+--- raw STT ---
+The dashboard weight, which it keeps throwing an error on refresh, we are not sure if that's a browse for catching issue or a real-time bug. The vendor's data speed still says everything is operational. We finally trace the slow down to an unindexed query in reporting. We think the incident was triggered by a scale of catch entry. The encryption key needs to be rotated before the audit. The audit trail should show someone deleted the records on the purpose. We are seeing many leaks whenever the bad chop hits an overnight. The storage area is nearly full, we should plan upgrades soon. The new laptop image still has old antivirus client bundled in. Someone needs to remove the domain before it lapses next week. We should probably automate the manual restore system.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+The dashboard widget keeps throwing an error on refresh.
+We're not sure if that's a browser caching issue or a real bug.
+The vendor's status page still says everything is operational.
+We finally traced the slowdown to an unindexed query in reporting.
+We think the incident was triggered by a stale cache entry.
+The encryption keys need to be rotated before the audit.
+The audit trail shows someone deleted those records on purpose.
+We're seeing a memory leak whenever the batch job runs overnight.
+The storage array is nearly full, we should plan an upgrade soon.
+The new laptop image still has the old antivirus client bundled in.
+Someone needs to renew the domain before it lapses next week.
+We should probably automate that manual restart step.
+
+DDoS SATA HTTPS CRUD IAM QA DMZ
+--- Mozhi corrected (2056 ms) ---
+The dashboard weight, which it keeps throwing an error on refresh, we are not sure if that's a browse for catching issue or a real-time bug. The vendor's data speed still says everything is operational. We finally trace the slow down to an unindexed query in reporting. We think the incident was triggered by a scale of cache entry. The encryption key needs to be rotated before the audit. The audit trail should show someone deleted the records on the purpose. We are seeing many leaks whenever the bad chop hits an overnight. The storage area is nearly full, we should plan upgrades soon. The new laptop image still has old antivirus client bundled in. Someone needs to remove the domain before it lapses next week. We should probably automate the manual restore system.
+--- Ollama llama3.1:8b (naive prompt) corrected (4912 ms) ---
+Here is the corrected text:
+
+The dashboard widget, which it keeps throwing an error on refresh, we are not sure if that's a browser caching issue or a real-time bug. The vendor's data feed still says everything is operational. We finally traced the slowdown to an unindexed query in reporting. We think the incident was triggered by a scale of catch entry. The encryption key needs to be rotated before the audit. The audit trail should show someone deleted the records on purpose. We are seeing many leaks whenever the batch job hits an overnight. The storage area is nearly full, we should plan upgrades soon. The new laptop image still has old antivirus client bundled in. Someone needs to remove the domain before it lapses next week. We should probably automate the manual restore process.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (10027 ms) ---
+Here is the corrected text:
+
+The dashboard weight, which it keeps throwing an error on refresh, we are not sure if that's a browser caching issue or a real-time bug. The vendor's data speed still says everything is operational. We finally traced the slow down to an unindexed query in reporting. We think the incident was triggered by a scale of cache entry. The encryption key needs to be rotated before the audit. The audit trail should show someone deleted the records on the purpose. We are seeing many memory leaks whenever the bad code hits an overnight. The storage area is nearly full, we should plan upgrades soon. The new laptop image still has old antivirus client bundled in. Someone needs to remove the domain before it lapses next week. We should probably automate the manual restore system.
+
+Corrected terms:
+
+* "dashboard weight" -> no change (assuming it's a typo and not a technical term)
+* "browser caching issue" -> no change (assuming it's a typo and not a technical term)
+* "real-time bug" -> no change (assuming it's a typo and not a technical term)
+* "data speed" -> no change (assuming it's a typo and not a technical term)
+* "trace" -> "traced"
+* "scale of catch entry" -> "cache entry"
+* "encryption key" -> no change (assuming it's a typo and not a technical term)
+* "audit trail" -> no change (assuming it's a typo and not a technical term)
+* "bad chop" -> "bad code"
+* "storage area" -> "storage" (assuming it's referring to a storage device)
+* "manual restore system" -> no change (assuming it's a typo and not a technical term)
+* "laptop image" -> no change (assuming it's a typo and not a technical term)
+* "antivirus client" -> no change (assuming it's a typo and not a technical term)
+* "domain" -> no change (assuming it's a typo and not a technical term)
+* "lapses" -> "expires" (assuming it's a typo and not a technical term)
+* "manual restore system" -> no change (assuming it's a typo and not a technical term)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    34.3%               20            0                0          0/2
+  Ollama llama3.1:8b (naive prompt)                        31.3%               20            0                0          0/2
+  Ollama llama3.1:8b (dictionary-aware prompt)            164.2%               20            0                0          0/2
+
+=== vol25_soap ===
+STT words: 125
+--- raw STT ---
+Someone accidentally deleted the stat in database this morning. The firewall rule changed didn't get pushed to the branch of this router. The staging environment is both up sync with the production again. Someone needs to pass the parameter before we can roll out. The read replica fall behind after the schema changed last night. The new hire still doesn't have access to the shared drive. The clients firewall is dropping or health chips pinks immediately. The scheduled reboot didn't actually apply the pending updates. Someone needs to review the access logs from the suspicious login. Someone should check the application ladders affecting reporting. The clients networking blog are outbound records by mistake. The onboarding client checklist is still preferences tool be retired last year.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Someone accidentally deleted the staging database this morning.
+The firewall rule change didn't get pushed to the branch office router.
+The staging environment is out of sync with production again.
+Someone needs to patch that firmware before the weekend rollout.
+The read replica fell behind after the schema change last night.
+The new hire still doesn't have access to the shared drive.
+The client's firewall is dropping our health check pings intermittently.
+The scheduled reboot didn't actually apply the pending updates.
+Someone needs to review the access logs from that suspicious login.
+Someone should check if the replication lag is affecting reporting.
+The client's network team blocked our outbound requests by mistake.
+The onboarding checklist still references a tool we retired last year.
+
+SOAP ARP XML SFTP URL SSH SMTP
+--- Mozhi corrected (1998 ms) ---
+Someone accidentally deleted the stat in database this morning. The firewall rule changed didn't get pushed to the branch of this router. The staging environment is both up sync with the production again. Someone needs to pass the parameter before we can roll out. The RAID replica fall behind after the schema changed last night. The new hire still doesn't have access to the shared drive. The client firewall is dropping or health chipset pinks immediately. The scheduled reboot didn't actually apply the pending updates. Someone needs to review the access logs from the suspicious login. Someone should check the application ladders affecting reporting. The client networking blog are outbound records by mistake. The onboarding client checklist is still preferences tool be retired last year.
+--- Ollama llama3.1:8b (naive prompt) corrected (4796 ms) ---
+Here is the corrected text:
+
+Someone accidentally deleted the stat from the database this morning. The firewall rule change didn't get pushed to the branch of this router. The staging environment is both in sync with the production environment again. Someone needs to pass the parameter before we can roll out. The read replica fell behind after the schema change last night. The new hire still doesn't have access to the shared drive. The client's firewall is dropping or blocking incoming traffic immediately. The scheduled reboot didn't actually apply the pending updates. Someone needs to review the access logs from the suspicious login. Someone should check the application logs affecting reporting. The client's network logs are showing outbound records by mistake. The onboarding client checklist is still pending to be retired last year.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (4892 ms) ---
+Here is the corrected text:
+
+Someone accidentally deleted the stat in the database this morning. The firewall rule change didn't get pushed to the router's configuration. The staging environment is no longer in sync with the production environment again. Someone needs to pass the credentials before we can roll out. The read replica fell behind after the schema change last night. The new hire still doesn't have access to the shared drive. The client's firewall is dropping or health checks are failing immediately. The scheduled reboot didn't actually apply the pending updates. Someone needs to review the access logs from the suspicious login. Someone should check the application logs affecting reporting. The client's network is blocking outbound records by mistake. The onboarding client checklist is still pending to be retired last year.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    35.4%               21            1                1          0/2
+  Ollama llama3.1:8b (naive prompt)                        36.9%               19            0                0          2/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             38.5%               20            0                0          2/3
+
+=== vol26_rbac ===
+STT words: 136
+--- raw STT ---
+We need to whitelist that IP before the integration test will pass. Can you restart the Docker container and see it that can use it up? The support queue jumped overnight must be tried that outreach. The alert fired three times before anyone actually looked at them. The supports are there to follow up on the SLA branch by every day. The news which hasn't shown up in the network inventory, the old server almost still is not one of the calling schedule. Can someone find the maintenance ticket actually went through? The new employee still can't print from the third year. The report took forever to run the queries and index. We are not seeing the new bill reflected on the staging server. The reporting server keeps running out of temporary space during the export.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+We need to whitelist that IP before the integration test will pass.
+Can you restart the Docker container and see if that clears it up?
+The support queue jumped overnight, must be tied to that outage.
+The alert fired three times before anyone actually looked at it.
+Support said they'd follow up on the SLA breach by end of day.
+The new switch hasn't shown up in the network inventory yet.
+The old server room still isn't on the new cooling schedule.
+Can someone confirm the maintenance ticket actually went through?
+The new employee still can't print from the third floor.
+That report took forever to run, the query needs an index.
+We're not seeing the new build reflected on the staging server yet.
+The reporting server keeps running out of temp space during the export.
+
+RBAC VPN SIEM SLA CD OS SAN
+--- Mozhi corrected (2095 ms) ---
+We need to whitelist that IP before the integration test will pass. Can you restart the Docker container and see it that can use it up? The support queue jumped overnight must be tried that outreach. The alert fired three times before anyone actually looked at them. The supports are there to follow up on the SLA branch by every day. The news which hasn't shown up in the network inventory, the old server almost still is not one of the calling schedule. Can someone find the maintenance ticket actually went through? The new employee still can't print from the third year. The report took forever to run the queries and index. We are not seeing the new bill reflected on the staging server. The reporting server keeps running out of temporary space during the export.
+--- Ollama llama3.1:8b (naive prompt) corrected (4928 ms) ---
+Here is the corrected text:
+
+We need to whitelist that IP before the integration test will pass. Can you restart the Docker container and see if it can use it up? The support queue jumped overnight and must be tried to be addressed via outreach. The alert fired three times before anyone actually looked at them. The support team is there to follow up on the SLA branch every day. The news which hasn't shown up in the network inventory is that the old server is no longer part of the calling schedule. Can someone find the maintenance ticket that actually went through? The new employee still can't print from the third floor. The report took forever to run the queries and index. We are not seeing the new bill reflected on the staging server. The reporting server keeps running out of temporary space during export.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5113 ms) ---
+Here is the corrected text:
+
+We need to whitelist that IP address before the integration test will pass. Can you restart the Docker container and see if it can use it up? The support queue jumped overnight and must be tried that outreach. The alert fired three times before anyone actually looked at them. The support team is there to follow up on the Service Level Agreement (SLA) branch by every day. The news which hasn't shown up in the network inventory, the old server almost still is not one of the calling schedule. Can someone find the maintenance ticket actually went through? The new employee still can't print from the third year. The report took forever to run the queries and index. We are not seeing the new bill reflected on the staging server. The reporting server keeps running out of temporary disk space during the export.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    30.1%               19            0                0          0/0
+  Ollama llama3.1:8b (naive prompt)                        37.8%               15            1                1          0/0
+  Ollama llama3.1:8b (dictionary-aware prompt)             37.8%               18            0                0          0/0
+
+=== vol27_uefi ===
+STT words: 142
+--- raw STT ---
+I think the outrage was caused by the miss configured load balance at home. The ticket got autocrossed before anyone actually dissolved it. The health risk was backed up because of the outrage earlier. I restarted the service but the queue was still packed. I restarted, the client keeps hitting blogged out every 15 minutes for no reason. When we get someone from the networking on the call, it's their subnet. The backup restore is signed but the indexes need to be revealed. We roll back the releases because the checkout flow was thrown at us. The report generator hangs out whenever the data ranges too wide. We should stagger the update rollout instead of pushing it everywhere at once. Someone needs to double check the retention policy before we delete an event. The security team flagged the possible SQL injection attempt.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+I think the outage was caused by a misconfigured load balancer rule.
+The ticket got auto-closed before anyone actually resolved it.
+The help desk is backed up because of the outage earlier.
+I restarted the service but the queue is still backed up.
+The client keeps getting logged out every fifteen minutes for no reason.
+Can we get someone from networking on this call, it's their subnet.
+The backup restored fine, but the indexes need to be rebuilt.
+We rolled back the release because the checkout flow was throwing errors.
+The report generator times out whenever the date range is too wide.
+We should stagger the update rollout instead of pushing it everywhere at once.
+Someone needs to double check the retention policy before we delete anything.
+The security team flagged a possible SQL injection attempt.
+
+UEFI HTTP STP SAML RAID YAML NAS
+--- Mozhi corrected (2209 ms) ---
+I think the outrage was caused by the miss configured load balancer at home. The ticket got autocrossed before anyone actually dissolved it. The health risk was backed up because of the outrage earlier. I restarted the service but the queue was still packed. I restarted, the client keeps hitting blogged out every 15 minutes for no reason. When we get someone from the networking on the call, it's their subnet. The backup restore is signed but the indexes need to be revealed. We roll backup the releases because the checkout flow was thrown at USB. The report generator hangs out whenever the data ranges too wide. We should stagger the update rollout instead of pushing it everywhere at once. Someone needs to double check the retention policy before we delete an event. The security team flagged the possible SQL injection attempt.
+--- Ollama llama3.1:8b (naive prompt) corrected (4987 ms) ---
+Here is the corrected text:
+
+I think the outrage was caused by the misconfigured load balancer at home. The ticket got auto-crossed before anyone actually resolved it. The health risk was exacerbated because of the outrage earlier. I restarted the service, but the queue was still packed. I restarted; the client keeps hitting the blogged-out error every 15 minutes for no reason. When we get someone from the networking team on the call, it's their subnet. The backup restore is signed, but the indexes need to be rebuilt. We roll back the releases because the checkout flow was broken. The report generator hangs whenever the data range is too wide. We should stagger the update rollout instead of pushing it everywhere at once. Someone needs to double-check the retention policy before we delete an event. The security team flagged the possible SQL injection attempt.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (5134 ms) ---
+I think the outrage was caused by the misconfigured load balancer at home. The ticket got auto-escalated before anyone actually resolved it. The health risk was backed up because of the outage earlier. I restarted the service but the queue was still packed. I restarted, the client keeps hitting the error page every 15 minutes for no reason. When we get someone from the networking team on the call, it's their subnet. The backup and restore is signed but the indexes need to be revealed. We roll back the releases because the checkout flow was thrown at us. The report generator hangs out whenever the data ranges too wide. We should stagger the update rollout instead of pushing it everywhere at once. Someone needs to double check the retention policy before we delete an event. The security team flagged the possible SQL injection attempt.
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    32.6%               23            0                0          0/1
+  Ollama llama3.1:8b (naive prompt)                        34.0%               24            0                0          0/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             31.2%               24            0                0          0/1
+
+=== vol28_csv ===
+STT words: 134
+--- raw STT ---
+We need a rollback plan in case the diploma goes sideways. There is a good catch I hadn't thought about the HK's at all. The new switch configuration didn't get saved before the power clip. Nobody documented how the old con job was supposed to work. The vendors API changed the response format without any warning. The gateway seems to be rejecting the connections from the subnet. The password reset emails are landing in everyone's spam folder. The configuration drifted between environments again after the last change. The migration script left a few orphaned records in the old table. The QWER team found a registration in the search result function. We need to update the DHCP settings in the new router. The client wants to state a sub date before the change window closes.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+We need a rollback plan in case the deployment goes sideways.
+That's a good catch, I hadn't thought about the edge case at all.
+The new switch config didn't get saved before the power blip.
+Nobody documented how the old cron job was supposed to work.
+The vendor's API changed the response format without any warning.
+The gateway seems to be rejecting connections from that subnet.
+The password reset emails are landing in everyone's spam folder.
+The config drifted between environments again after the last change.
+The migration script left a few orphaned records in the old table.
+The QA team found a regression in the search results ranking.
+We need to update the DHCP settings on the new router.
+The client wants a status update before the change window closes.
+
+CSV MFA NAT IMAP CI LAN BIOS
+--- Mozhi corrected (2059 ms) ---
+We need a rollback plan in case the diploma goes sideways. There is a good cache I hadn't thought about the HK's at all. The new switch configuration item didn't get saved before the power CLI. Nobody documented how the old con job was supposed to work. The vendors API changed the response format without any warning. The gateway seems to be rejecting the connections from the subnet. The password reset emails are landing in everyone's spam folder. The configuration item drifted between environments again after the last change. The migration script left a few orphaned records in the old table. The QWER team found a registration in the search result function. We need to update the DHCP settings in the new router. The client wants to state a sub date before the change window closes.
+--- Ollama llama3.1:8b (naive prompt) corrected (4879 ms) ---
+Here is the corrected text:
+
+We need a rollback plan in case the deployment goes sideways. There is a good catch I hadn't thought about the HCs at all. The new switch configuration didn't get saved before the power cycle. Nobody documented how the old config was supposed to work. The vendors' API changed the response format without any warning. The gateway seems to be rejecting the connections from the subnet. The password reset emails are landing in everyone's spam folder. The configuration drifted between environments again after the last change. The migration script left a few orphaned records in the old table. The QA team found a registration in the search result function. We need to update the DHCP settings in the new router. The client wants to state a start date before the change window closes.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (7285 ms) ---
+Here is the corrected text:
+
+We need a rollback plan in case the deployment goes sideways. There is a good catch I hadn't thought about the credentials at all. The new switch configuration didn't get saved before the power cycle. Nobody documented how the old configuration was supposed to work. The vendors API changed the response format without any warning. The gateway seems to be rejecting the connections from the subnet. The password reset emails are landing in everyone's spam folder. The configuration drifted between environments again after the last change. The migration script left a few orphaned records in the old database table. The QWER team found a registration in the search result function. We need to update the DHCP settings in the new router. The client wants to state a sub date before the change window closes.
+
+Corrected terms:
+
+* "diploma" -> "deployment"
+* "HK's" -> "credentials"
+* "power clip" -> "power cycle"
+* "con job" -> "configuration"
+* "API" -> "API" (no change, but clarified)
+* "gateway" -> "gateway" (no change, but clarified)
+* "subnet" -> "subnet" (no change, but clarified)
+* "DHCP settings" -> "DHCP settings" (no change, but clarified)
+* "sub date" -> "sub date" (no change, but clarified)
+* "change window" -> "change window" (no change, but clarified)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    22.5%               17            1                1          0/1
+  Ollama llama3.1:8b (naive prompt)                        23.2%               17            0                0          1/1
+  Ollama llama3.1:8b (dictionary-aware prompt)             59.4%               17            0                0          1/1
+
+=== vol29_rest ===
+STT words: 137
+--- raw STT ---
+The change request means signing off before it goes to the review board. The van link to the branch office keeps dropping every afternoon. Can we schedule a maintenance window for the database migration? The work around is fine for now. We should fix the roof cost eventually. The test environment doesn't have the same data volume as protection. We are still waiting on the vendor to confirm the maintenance window. Can you check whether the lotus numbers actually match the production traffic? The shared inbox holds code overwritten during the mail migration. The end point returns a 500 error whenever the request order is empty. The proxy's catching stale responses even after weekly order. The deployment pipeline is still stuck waiting for a manual approval step. The new intent is accidentally forced over the main branch.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+That change request needs sign-off before it goes to the review board.
+The WAN link to the branch office keeps dropping every afternoon.
+Can we schedule a maintenance window for the database migration?
+That workaround is fine for now, but we should fix the root cause eventually.
+The test environment doesn't have the same data volume as production.
+We're still waiting on the vendor to confirm the maintenance window.
+Can you check whether the load test numbers actually match production traffic?
+The shared inbox rules got overwritten during the mailbox migration.
+The endpoint returns a 500 error whenever the request body is empty.
+The proxy is caching stale responses even after we cleared it.
+The deployment pipeline is stuck waiting on a manual approval step.
+The new intern accidentally force-pushed over the main branch.
+
+REST SOC VM IPS DNS OAuth DHCP
+--- Mozhi corrected (2219 ms) ---
+The change request means signing off before it goes to the review board. The van link to the branch office keeps dropping every afternoon. Can we schedule a maintenance window for the database migration? The work around is fine for now. We should fix the roof cost eventually. The test environment doesn't have the same data volume as protection. We are still waiting on the vendor to confirm the maintenance window. Can you check whether the lotus numbers actually match the production traffic? The shared inbox holds code overwritten during the mail migration. The endpoint returns a 500 error whenever the request order is empty. The proxy's catching stale responses even after weekly order. The deployment pipeline is still stuck waiting for a manual approval step. The new intent is accidentally forced over the main branch.
+--- Ollama llama3.1:8b (naive prompt) corrected (4947 ms) ---
+Here is the corrected text:
+
+The change request means signing off before it goes to the review board. The van link to the branch office keeps dropping every afternoon. Can we schedule a maintenance window for the database migration? The work-around is fine for now. We should fix the roof cost eventually. The test environment doesn't have the same data volume as production. We are still waiting on the vendor to confirm the maintenance window. Can you check whether the Lotus numbers actually match the production traffic? The shared inbox holds code overwritten during the mail migration. The endpoint returns a 500 error whenever the request order is empty. The proxy is catching stale responses even after a weekly update. The deployment pipeline is still stuck waiting for a manual approval step. The new intent is accidentally forced over the main branch.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (6566 ms) ---
+Here is the corrected text:
+
+The change request means signing off before it goes to the review board. The WAN link to the branch office keeps dropping every afternoon. Can we schedule a maintenance window for the database migration? The work around is fine for now. We should fix the disk space eventually. The test environment doesn't have the same data volume as production. We are still waiting on the vendor to confirm the maintenance window. Can you check whether the IP address actually matches the production traffic? The shared inbox holds code overwritten during the mail migration. The endpoint returns a 500 error whenever the request order is empty. The proxy's catching stale responses even after weekly reboot. The deployment pipeline is still stuck waiting for a manual approval step. The new intent is accidentally forced over the main branch.
+
+Corrected terms:
+
+* "van link" -> WAN link
+* "branch office" -> WAN link
+* "roof cost" -> disk space
+* "protection" -> production
+* "lotus numbers" -> IP address
+* "end point" -> endpoint
+* "request order" -> request order (no change, but clarified for clarity)
+* "proxy's" -> proxy's (no change, but added apostrophe for clarity)
+* "weekly order" -> weekly reboot
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    27.3%               19            0                0          1/4
+  Ollama llama3.1:8b (naive prompt)                        28.7%               19            0                0          1/4
+  Ollama llama3.1:8b (dictionary-aware prompt)             58.0%               19            0                0          1/4
+
+=== vol30_json ===
+STT words: 134
+--- raw STT ---
+Someone needs to check why the anti-virus keeps quarantining that installer. We should properly rotate the server's account credentials this month. We think the phasing email got passed the filter because of the typo domain. We think there is a credential stuffing attempt overnight. That's all. The same request work to find a study. The night sync job failed silently for almost a week before anyone noticed. We lost quorum on the nuster after the load went down. The token expired mid-session so the upload was silently failed. The contractors laptop still hasn't been enrolled in device management. The client's proxy is stripping the server. Service depends on. The ticket sees the printer driver is not installing on the new laptops. Someone should check if the outrage affected the building as well.
+--- expected (human-written; includes a trailing acronym-tag line for
+    vol* files per data/volunteer_audio's convention - see Caveats) ---
+Someone needs to check why the antivirus keeps quarantining that installer.
+We should probably rotate the service account credentials this month.
+We think the phishing email got past the filter because of a typo domain.
+We think there was a credential stuffing attempt overnight.
+That's odd, the same request worked fine yesterday.
+The nightly sync job failed silently for almost a week before anyone noticed.
+We lost quorum on the cluster after that node went down.
+The token expired mid-session, so the upload silently failed.
+The contractor's laptop still hasn't been enrolled in device management.
+The client's proxy is stripping headers our service depends on.
+The ticket says the printer driver isn't installing on the new laptops.
+Someone should check if that outage affected billing as well.
+
+JSON SNMP SDK CDN SSO POP3 VLAN
+--- Mozhi corrected (1997 ms) ---
+Someone needs to check why the anti-virus keeps quarantining that installer. We should properly rotate the server's account credentials this month. We think the phasing email got passed the filter because of the typo domain. We think there is a credential stuffing attempt overnight. That's all. The same request work to find a study. The night sync job failed silently for almost a week before anyone noticed. We lost quorum on the nuster after the load went down. The token expired mid-session so the upload was silently failed. The contractors laptop still hasn't been enrolled in device management. The client's proxy is stripping the server. service desk on. The ticket sees the printer driver is not installing on the new laptops. Someone should check if the outrage affected the building as well.
+--- Ollama llama3.1:8b (naive prompt) corrected (5027 ms) ---
+Here is the corrected text:
+
+Someone needs to check why the antivirus keeps quarantining that installer. We should properly rotate the server's account credentials this month. We think the phishing email got past the filter because of the typo domain. We think there is a credential stuffing attempt overnight. That's all. The same request works to find a study. The nightly sync job failed silently for almost a week before anyone noticed. We lost quorum on the cluster after the load went down. The token expired mid-session so the upload was silently failed. The contractor's laptop still hasn't been enrolled in device management. The client's proxy is stripping the server's dependencies. Service depends on. The ticket sees the printer driver is not installing on the new laptops. Someone should check if the outage affected the building as well.
+--- Ollama llama3.1:8b (dictionary-aware prompt) corrected (8003 ms) ---
+Here is the corrected text:
+
+Someone needs to check why the anti-virus keeps quarantining that installer. We should properly rotate the server's account credentials this month. We think the phishing email got passed the filter because of the typo domain. We think there is a credential stuffing attempt overnight. That's all. The same request works to find a study. The night sync job failed silently for almost a week before anyone noticed. We lost quorum on the cluster after the load went down. The token expired mid-session so the upload was silently failed. The contractors' laptop still hasn't been enrolled in device management. The client's proxy is stripping the server. Service depends on. The ticket sees the printer driver is not installing on the new laptops. Someone should check if the outage affected the building as well.
+
+Corrected terms:
+
+* "anti-virus" -> no change (valid term)
+* "phasing email" -> no change (valid term, although it's likely a typo for "phishing email")
+* "quarantining" -> no change (valid term)
+* "server's account credentials" -> no change (valid term)
+* "credential stuffing" -> no change (valid term)
+* "quorum" -> "cluster" (valid term)
+* "nuster" -> "cluster" (valid term)
+* "token" -> no change (valid term)
+* "proxy" -> no change (valid term)
+* "service depends on" -> no change (valid term)
+* "ticket" -> no change (valid term)
+* "outrage" -> "outage" (valid term)
+scoring (this file only):
+  corrector                                        corrected WER  stt-err regions  regressions  over-edit words   phon catch
+  Mozhi                                                    27.4%               20            0                0          0/3
+  Ollama llama3.1:8b (naive prompt)                        25.2%               20            0                0          1/2
+  Ollama llama3.1:8b (dictionary-aware prompt)             77.8%               20            0                0          1/2
+
+==============================================================================
+AGGREGATE (32 files, 4170 reference words)
+==============================================================================
+
+Latency - wall-clock, one call per file, same 32 full transcripts for all three
+(avg transcript: 122.2 STT words; not the 34-sentence batch used elsewhere)
+  corrector                                             mean     median        p95
+  Mozhi                                            1909.1 ms  1993.2 ms  2246.0 ms
+  Ollama llama3.1:8b (naive prompt)                5544.8 ms  4883.8 ms  6518.3 ms
+  Ollama llama3.1:8b (dictionary-aware prompt)     6942.1 ms  6081.4 ms 10026.7 ms
+
+Word Error Rate (word-level, case/punctuation-insensitive, same alignment as evaluate_accuracy.py)
+  raw STT WER: 24.5%  (identical for all three - same STT input, same reference)
+  Mozhi                                           corrected WER: 24.7%
+  Ollama llama3.1:8b (naive prompt)               corrected WER: 49.5%
+  Ollama llama3.1:8b (dictionary-aware prompt)    corrected WER: 81.0%
+
+Domain-aware catch rate (phonetic_substitution category: Metaphone-close AND the
+expected word(s) are/contain one of the 319 dictionary terms - same categorization,
+same threshold, same is_domain_relevant() as evaluate_accuracy.py, applied identically
+to every corrector's own STT-error regions)
+  Mozhi                                           5/35 = 14.3%   (all-category catch rate: 5/452 = 1.1%)
+  Ollama llama3.1:8b (naive prompt)               8/34 = 23.5%   (all-category catch rate: 66/443 = 14.9%)
+  Ollama llama3.1:8b (dictionary-aware prompt)    7/34 = 20.6%   (all-category catch rate: 43/445 = 9.7%)
+
+Regressions (STT already matched expected; corrector changed it anyway) and
+over-editing (total words touched by those regressions)
+  corrector                                        regressions  over-edit words
+  Mozhi                                                      5                5
+  Ollama llama3.1:8b (naive prompt)                         12               13
+  Ollama llama3.1:8b (dictionary-aware prompt)               5                7
+
+Caveats
+  - Expected text includes a trailing acronym-tag line for every 'vol*' file
+    (e.g. 'CRUD DNS SLA HSTS RAID VPN ORM'), a pre-existing convention in
+    data/volunteer_audio/*.expected.txt reused as-is from evaluate_accuracy.py's
+    own handling (expected.read_text().strip(), unmodified). Nobody spoke that
+    line, so it is an unrecoverable OMISSION region for every corrector alike -
+    it does not favor or penalize any one of the three.
+  - Ollama's per-region scoring (regions, regressions, catch rate) uses match
+    spans SYNTHESIZED from a word-level diff between its input and output, not
+    real per-span corrections like Mozhi's pipeline produces. Whole-file WER is
+    exact either way (direct token-list comparison); only the region/regression
+    breakdown is an approximation, and an LLM insertion with no counterpart
+    anywhere in the STT input is dropped from that breakdown (see
+    synthetic_matches() in this script).
+  - temperature=0 and a fixed seed make Ollama's decoding far more repeatable
+    than the default sampling used in comparison_benchmark.py, but llama.cpp-style
+    backends do not guarantee bit-exact reproducibility across runs, hosts, or
+    context-batching conditions - treat this run as highly-repeatable, not proven
+    identical on a re-run.
+  - This is 32 files, not a large sample. It answers whether Mozhi's non-generative
+    approach beats a same-hardware local LLM on real recordings, not a general claim
+    about llama3.1:8b or generative correction as a category.
+
+==============================================================================
+RUN INTEGRITY (read this before quoting any number above)
+==============================================================================
+All 32 files completed for all three correctors; nothing was skipped.
+Machine: Windows AMD64 (AMD Ryzen 5 5600X 6-Core Processor; GPU: NVIDIA GeForce RTX 3060, 12288 MiB, 591.86)
+OS: Windows-11-10.0.26200-SP0; Python 3.12.10
+Ollama 0.35.0, model llama3.1:8b, digest 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e
+GPU residency (/api/ps): 100% of the model in VRAM (5934426357 of 5934426357 bytes); context_length reported: 8192
+Context: num_ctx=8192, num_predict=1536. Longest dictionary-aware prompt (preflight, vol22_sql): 1251 tokens.
+  Asserted prompt_eval_count + num_predict <= num_ctx on every call. Counts seen on 64 of 64 calls (min 48, max 1254); 0 call(s) reported no count (prefix-cached, bounded by the preflight).
+Output completeness: done_reason=stop on 62/64 calls; length-capped (output cut at num_predict): vol07_stp, vol08_https
+Model reloads during the run (load_duration > 1 s): 0
+Files restored from a checkpoint (generated in an earlier session on this machine): 0
+Mozhi reproduction check (Mozhi is deterministic; must match reports/accuracy_evaluation_summary.txt):
+  [PASS] files: expected 32, got 32
+  [PASS] ref_words: expected 4170, got 4170
+  [PASS] raw_wer_pct: expected 24.5, got 24.5
+  [PASS] corrected_wer_pct: expected 24.7, got 24.7
+  [PASS] phon: expected (5, 35), got (5, 35)
+  [PASS] regressions: expected 5, got 5
+  [PASS] dictionary_terms: expected 319, got 319
+Mozhi timing is correct_text() ALONE (not evaluate_pair), after an untimed warm-up, on CPU in-process, measured after all Ollama calls finished so nothing else was loading the machine.
+  single call per file   : mean 1909.1 ms  median 1993.2 ms  p95 2246.0 ms  (the row in the table above)
+  median of 10 calls/file : mean 1892.5 ms  median 1991.5 ms  p95 2234.6 ms
+Hardware asymmetry, stated plainly: Mozhi ran on the CPU; the LLM ran on the GPU, same machine.
+
+Latency normalised by transcript length (median over files of ms per STT word). Mozhi's cost grows with
+transcript length (every window is scored against every dictionary term), so the ~25 ms figure from the
+34 short batch sentences does NOT extrapolate to whole 100+ word recordings; quote per-word or per-length
+numbers, never that figure next to full-transcript LLM latency.
+  Mozhi                                               15.5 ms/word
+  Ollama llama3.1:8b (naive prompt)                   38.0 ms/word
+  Ollama llama3.1:8b (dictionary-aware prompt)        48.9 ms/word

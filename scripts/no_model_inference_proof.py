@@ -28,8 +28,11 @@ demonstrated live.
 """
 import io
 import os
+import platform
 import re
+import shutil
 import socket
+import subprocess
 import sys
 import time
 from contextlib import redirect_stdout
@@ -117,7 +120,7 @@ def check_no_gpu_usage() -> bool:
     cuda_visible = os.environ.get("CUDA_VISIBLE_DEVICES")
     print(f"  CUDA_VISIBLE_DEVICES: {cuda_visible!r}")
 
-    nvidia_smi_present = os.system("which nvidia-smi > /dev/null 2>&1") == 0
+    nvidia_smi_present = shutil.which("nvidia-smi") is not None
     print(f"  nvidia-smi present on host: {nvidia_smi_present}")
     if not nvidia_smi_present:
         print("  (no GPU hardware on this host - can't query GPU memory directly, but")
@@ -127,6 +130,21 @@ def check_no_gpu_usage() -> bool:
     print(f"  Result: {'PASS' if ok else 'FAIL'}")
     print()
     return ok
+
+
+def nvidia_smi_memory_line() -> str | None:
+    """Last line of `nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv`
+    (skips the CSV header), or None if nvidia-smi isn't on PATH or the call fails."""
+    if shutil.which("nvidia-smi") is None:
+        return None
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=memory.used,utilization.gpu", "--format=csv"],
+            capture_output=True, text=True, timeout=10, check=True,
+        ).stdout.strip()
+        return out.splitlines()[-1] if out else None
+    except (subprocess.SubprocessError, OSError):
+        return None
 
 
 def profile_cpu_ram() -> None:
@@ -143,6 +161,7 @@ def profile_cpu_ram() -> None:
     process.cpu_percent(interval=None)  # prime the internal counter
     rss_before = process.memory_info().rss
     cpu_time_before = sum(process.cpu_times()[:2])  # user + system
+    gpu_before = nvidia_smi_memory_line()
     wall_start = time.perf_counter()
 
     N_ITERATIONS = 50
@@ -153,6 +172,7 @@ def profile_cpu_ram() -> None:
     wall_elapsed = time.perf_counter() - wall_start
     cpu_time_after = sum(process.cpu_times()[:2])
     rss_after = process.memory_info().rss
+    gpu_after = nvidia_smi_memory_line()
 
     total_calls = N_ITERATIONS * len(BATCH_CASES)
     print(f"  Batch: {len(BATCH_CASES)} sentences x {N_ITERATIONS} iterations = {total_calls} calls")
@@ -161,6 +181,8 @@ def profile_cpu_ram() -> None:
     print(f"  RSS before:       {rss_before / 1024 / 1024:.2f} MB")
     print(f"  RSS after:        {rss_after / 1024 / 1024:.2f} MB")
     print(f"  RSS delta:        {(rss_after - rss_before) / 1024 / 1024:+.2f} MB")
+    print(f"  GPU before (nvidia-smi): {gpu_before or 'nvidia-smi not available'}")
+    print(f"  GPU after  (nvidia-smi): {gpu_after or 'nvidia-smi not available'}")
     print("  (No growth expected beyond normal Python/GC noise - there is no model")
     print("   state, cache, or buffer that should accumulate across calls.)")
     print()
@@ -188,10 +210,13 @@ if __name__ == "__main__":
     output = buf.getvalue()
     print(output)
 
+    uname = platform.uname()
+    report_text = (
+        f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}\n"
+        f"Host: {uname.system} {uname.machine}\n\n"
+        f"{output}"
+    )
     REPORT_PATH.parent.mkdir(exist_ok=True)
-    with open(REPORT_PATH, "w") as f:
-        f.write(f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-        f.write(f"Host: {os.uname().sysname} {os.uname().machine}\n\n")
-        f.write(output)
+    REPORT_PATH.write_text(report_text)  # all checks already ran; one atomic-ish write, no partial file on error
     print(f"Saved to {REPORT_PATH}")
     sys.exit(exit_code)

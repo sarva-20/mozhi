@@ -1,0 +1,52 @@
+Phonetic catch rate over a FIXED, corrector-independent region set
+Generated: 2026-10-10 19:42:30
+
+Method: regions are carved from the raw STT-vs-expected alignment ALONE (no
+corrector's edits influence the boundaries), then filtered to phonetic_substitution
+by the same suggest_category() used everywhere else. Each corrector's own edits are
+re-sliced onto that fixed span and compared to the expected words for that span.
+This does NOT replace reports/comparison_real_audio.txt's per-corrector-own-regions
+numbers (5/35 Mozhi, 8/34 naive, 7/34 dict-aware) - those regions are defined
+differently (each corrector's own edit boundaries) and remain as reported.
+
+Fixed phonetic_substitution regions found: 33
+
+Catch rate (same denominator for all three):
+  mozhi          3/33 = 9.1%  [1 region(s) where this corrector's own edit boundaries didn't exactly tile the fixed span - counted as missed if the sliced words didn't match, not excluded]
+  ollama_naive   8/33 = 24.2%
+  ollama_dict    7/33 = 21.2%  [2 region(s) where this corrector's own edit boundaries didn't exactly tile the fixed span - counted as missed if the sliced words didn't match, not excluded]
+
+Per-region detail (file | region | expected | stt | mozhi | naive | dict-aware):
+  test_audio2  |  1  |  LAN  |  land  |  mozhi:fixed  |  ollama_naive:missed  |  ollama_dict:missed
+  test_audio2  |  3  |  RAID  |  read  |  mozhi:fixed  |  ollama_naive:missed  |  ollama_dict:missed(boundary-mismatch)
+  vol02_nosql  |  2  |  phishing  |  phasing  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol02_nosql  |  4  |  test  |  distant  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol05_sql  |  1  |  tier two not  |  tie to North  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol05_sql  |  3  |  API keeps timing  |  APS keep stymming  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol07_stp  |  9  |  server  |  service  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol08_https  |  12  |  IDE  |  id  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol09_lan  |  8  |  change  |  changed  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol10_uri  |  7  |  credential  |  credentials  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:missed
+  vol10_uri  |  8  |  deployment  |  development  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol12_dns  |  1  |  proxy  |  proxies  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol12_dns  |  3  |  hire's badge access  |  highest batch axis  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol12_dns  |  10  |  service  |  surface  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:fixed
+  vol12_dns  |  15  |  schema change  |  scheme much changed  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol14_uefi  |  9  |  credential stuffing  |  confidential suffering  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol15_vm  |  6  |  subnet  |  submit  |  mozhi:missed(boundary-mismatch)  |  ollama_naive:missed  |  ollama_dict:missed
+  vol17_cd  |  13  |  SSO PAT  |  SSOP PET  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol18_yaml  |  3  |  test  |  text  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol18_yaml  |  17  |  help desk  |  helpback  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:fixed
+  vol22_sql  |  20  |  service  |  services  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:missed
+  vol24_ddos  |  8  |  stale cache  |  scale of catch  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol24_ddos  |  13  |  We're seeing a memory leak  |  We are seeing many leaks  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol25_soap  |  2  |  change  |  changed  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:fixed
+  vol25_soap  |  9  |  change  |  changed  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:fixed
+  vol27_uefi  |  6  |  help desk is  |  health risk was  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol28_csv  |  1  |  deployment  |  diploma  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:fixed
+  vol29_rest  |  6  |  root cause  |  roof cost  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol29_rest  |  8  |  load test  |  lotus  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed(boundary-mismatch)
+  vol29_rest  |  12  |  endpoint  |  end point  |  mozhi:fixed  |  ollama_naive:fixed  |  ollama_dict:fixed
+  vol29_rest  |  14  |  proxy is caching  |  proxy's catching  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol30_json  |  3  |  service  |  server's  |  mozhi:missed  |  ollama_naive:missed  |  ollama_dict:missed
+  vol30_json  |  4  |  phishing  |  phasing  |  mozhi:missed  |  ollama_naive:fixed  |  ollama_dict:fixed

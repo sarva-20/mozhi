@@ -1,0 +1,7 @@
+Sentences: 34   Runs per sentence: 20   Total calls: 680
+  min:    25.705 ms
+  mean:   55.003 ms
+  median: 54.454 ms
+  p95:    83.089 ms
+  p99:    86.165 ms
+  max:    87.980 ms
