@@ -1,0 +1,11 @@
+{
+  "target_commit": "4f2ebb8bbf5454ab9261c5955582cecc63c51a62",
+  "recordings": 32,
+  "cached_transcripts_only_for_E0_E1_E2_E3_E6": true,
+  "cached_llm_outputs": "reports/comparison_real_audio.csv (ollama_naive_corrected and ollama_dict_corrected)",
+  "seed": 20261130,
+  "domain_dictionary_terms": 319,
+  "e4_status": "blocked",
+  "e5_status": "blocked",
+  "confidence_interval_resamples": 10000
+}

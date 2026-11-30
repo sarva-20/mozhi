@@ -1,0 +1,6 @@
+{
+  "file": "vol02_nosql",
+  "variant": "hotwords",
+  "transcript": "The schedule job overlapped with the backup window and locked the table we should stagger the update rollout instead of pushing it everywhere at once the support script doesn't handle accounts with special characters well the encryption keys need to be rotated before the audit can you check whether the load test numbers actually match production traffic the onboarding script fails silently if the username has a space in it that fix works locally but breaks in the containerized environment we should probably automate that manual restart step we think the phasing email got past the filter because of type of domain I restarted the service but the queue is still backed up the distant environment doesn't have the same data volume as production the shad inbox rules got overwritten during the mailbox migration",
+  "detected_language": "en"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "vol03_mfa",
+  "variant": "hotwords",
+  "transcript": "the schedule reboot didn't actually apply the pending updates we roll back the release because the checkout flow was throwing errors the monitoring dashboard hasn't updated in almost 20 minutes the news which hasn't shown up in the network inventory yet the webhook stopped firing after we rotated the signing secret someone needs to check why the antivirus keeps quarantining that installer the Windows API changed the response format with without any warning nobody documented how the old cron job was supposed to work we need to update the DHCP settings on the new router the config drifted between environments again after the last change someone needs to review the access logs from that suspicious login their supporting needs read access to that log bucket",
+  "detected_language": "en"
+}

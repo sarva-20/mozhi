@@ -1,0 +1,9 @@
+file,match_index,raw_span,corrected_span,reference_span,score,method,e6_edit_level_outcome,frozen_region_type,frozen_region_outcome,frozen_region_raw_span,frozen_region_corrected_span,frozen_region_reference_span,differs_from_frozen_regression_count
+vol03_mfa,2,back,backup,back,0.8911111111111112,fuzzy,regression,stt_error,changed_wrong,roll back,roll backup,rolled back,True
+vol17_cd,4,back,backup,back,0.8911111111111112,fuzzy,regression,stt_error,changed_wrong,roll back,roll backup,rolled back,True
+vol17_cd,5,read,RAID,read,0.885,fuzzy,regression,stt_error,changed_wrong,to read,to RAID,read,True
+vol20_sftp,3,restored,restore,restored,0.9585833333333332,fuzzy,regression,stt_error,changed_wrong,restored file,restore file,restored fine,True
+vol21_ids,4,said,SSID,said,0.885,fuzzy,regression,stt_error,changed_wrong,said they would follow,SSID they would follow,said they'd follow up,True
+vol23_api,6,read,RAID,read,0.885,fuzzy,regression,stt_error,changed_wrong,to read,to RAID,read,True
+vol27_uefi,7,back,backup,back,0.8911111111111112,fuzzy,regression,stt_error,changed_wrong,roll back,roll backup,rolled back,True
+vol30_json,5,Service depends,service desk,service depends,0.8952037037037037,fuzzy,regression,stt_error,changed_wrong,the server Service depends,the server service desk,headers our service depends,True

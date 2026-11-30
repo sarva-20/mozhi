@@ -1,0 +1,6 @@
+{
+  "file": "vol09_lan",
+  "variant": "hotwords",
+  "transcript": "Someone accidentally deleted the staging database this morning the gateway seems to be rejecting connections from the subnet the new internet accidentally first pushed over the main branch we should probably achieve those old logs before the disk fills up that's a fair point we should raise it in tomorrow's stand-up the mobile app crashes on launch for anyone on the older OS version the ticket got auto-closed before anyone actually resolved it the client wants a status update before the change window closes we are seeing packet loss on the link between the two data centers the red replica fell behind after the ski much change last night the staging environment is out of sync with production again the change request needs sign-off before it goes to the reboot",
+  "detected_language": "en"
+}

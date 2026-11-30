@@ -1,0 +1,6 @@
+{
+  "file": "vol01_crud",
+  "variant": "initial_prompt",
+  "transcript": "The Windows page still says everything is operational, the firewall rule change didn't get pushed to the branch officer router, the client's firewall is dropping a health check pings intermittently, the new employee still can't print from the third floor, supports it, they'd follow up on the SLA breach by end of the day, someone needs to patch the firmware before the weekend rollout, the security team flagged the possible SQL injection attempt, the deployment pipeline is stuck waiting on a manual approach step, our uptime dropped below the promised threshold squatter, the patch fixed the crash but introduced a weird rendering bug, that's odd, the same request worked fine as today, the nightly sync job fails silently for almost a week before anyone noticed",
+  "detected_language": "en"
+}

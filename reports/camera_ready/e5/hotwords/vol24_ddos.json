@@ -1,0 +1,6 @@
+{
+  "file": "vol24_ddos",
+  "variant": "hotwords",
+  "transcript": "the dashboard weight which it keeps throwing an error on refresh we are not sure if that's a browser catching issue or a real-time bug the vendor's data speed still says everything is operational we finally trace the slowdown to an unindexed query in reporting we think the incident was triggered by a scale of cache entry the encryption key needs to be rotated before the audit the audit trail should show someone deleted the records on the purpose we are seeing many leak whenever the bad shop gets an overnight the storage array is nearly fully we should plan upgrades the new laptop images still has old antivirus client bundle then someone needs to remove the domain before it lapses next week we should probably automate the manual restart system",
+  "detected_language": "en"
+}

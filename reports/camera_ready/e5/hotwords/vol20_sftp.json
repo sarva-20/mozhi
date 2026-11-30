@@ -1,0 +1,6 @@
+{
+  "file": "vol20_sftp",
+  "variant": "hotwords",
+  "transcript": "Can we schedule a maintenance window for the database migration the cure team found a regression in the search results ranking the backup restored fight but the index has need to be rebuilt the report took over for our to run the query needs an index we should stagger an update rollout instead of pushing it to everywhere at once nobody documented how the old con job was supported to work someone accidentally dated the tagging data by the base this morning the test environment does not have the same data volume as protection we are seeing a memory leak whenever the batch job runs overnight the migration script left a few orphan records in the old table",
+  "detected_language": "en"
+}

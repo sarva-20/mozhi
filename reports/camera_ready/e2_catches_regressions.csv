@@ -1,0 +1,43 @@
+file,corrector,outcome,category,raw_span,corrected_span,reference_span,score,method,score_note
+test_audio2,mozhi,catch,phonetic_substitution,land,LAN,LAN,0.908,fuzzy,
+test_audio2,mozhi,catch,phonetic_substitution,one link,WAN link,WAN link,1.000,phrase_alias,
+test_audio2,mozhi,catch,phonetic_substitution,read,RAID,RAID,0.885,fuzzy,
+vol03_mfa,mozhi,regression,,read,RAID,read,0.885,fuzzy,
+vol03_mfa,ollama_naive,regression,,config,configuration,config,,ollama_naive,Cached LLM output has no confidence score
+vol04_dhcp,ollama_naive,regression,,lapses,expires,lapses,,ollama_naive,Cached LLM output has no confidence score
+vol05_sql,ollama_naive,regression,,because of,due to,because of,,ollama_naive,Cached LLM output has no confidence score
+vol05_sql,ollama_dict,regression,,everyone's,for everyone as they're,everyone's,,ollama_dict,Cached LLM output has no confidence score
+vol06_rbac,ollama_naive,regression,,config,configuration,config,,ollama_naive,Cached LLM output has no confidence score
+vol06_rbac,ollama_naive,regression,,prod,production,prod,,ollama_naive,Cached LLM output has no confidence score
+vol07_stp,ollama_naive,regression,,temp,temporary,temp,,ollama_naive,Cached LLM output has no confidence score
+vol08_https,mozhi,regression,,catch,cache,catch,0.913,fuzzy,
+vol09_lan,ollama_naive,regression,,seems,appears,seems,,ollama_naive,Cached LLM output has no confidence score
+vol09_lan,ollama_naive,regression,,over,to,over,,ollama_naive,Cached LLM output has no confidence score
+vol10_uri,ollama_naive,catch,phonetic_substitution,credentials,credential,credential,,ollama_naive,Cached LLM output has no confidence score
+vol10_uri,ollama_naive,regression,,library,libraries,library,,ollama_naive,Cached LLM output has no confidence score
+vol12_dns,ollama_dict,catch,phonetic_substitution,surface,service,service,,ollama_dict,Cached LLM output has no confidence score
+vol13_dhcp,ollama_dict,regression,,IPS,IDS,IPS,,ollama_dict,Cached LLM output has no confidence score
+vol14_uefi,ollama_dict,regression,,SQL injection,SQLi,SQL injection,,ollama_dict,Cached LLM output has no confidence score
+vol15_vm,mozhi,catch,phonetic_substitution,submit mask,subnet mask,subnet mask,0.896,fuzzy,
+vol18_yaml,ollama_naive,catch,phonetic_substitution,helpback,help desk,help desk,,ollama_naive,Cached LLM output has no confidence score
+vol18_yaml,ollama_dict,catch,phonetic_substitution,helpback,help desk,help desk,,ollama_dict,Cached LLM output has no confidence score
+vol19_ddos,mozhi,regression,,catch,cache,catch,0.913,fuzzy,
+vol19_ddos,ollama_naive,regression,,actually,,actually,,ollama_naive,Cached LLM output has no confidence score
+vol19_ddos,ollama_naive,regression,,config,configuration,config,,ollama_naive,Cached LLM output has no confidence score
+vol21_ids,ollama_dict,regression,,out,outage,out,,ollama_dict,Cached LLM output has no confidence score
+vol22_sql,ollama_naive,catch,phonetic_substitution,services,service,service,,ollama_naive,Cached LLM output has no confidence score
+vol23_api,ollama_dict,regression,,replication lag,latency,replication lag,,ollama_dict,Cached LLM output has no confidence score
+vol25_soap,mozhi,regression,,read,RAID,read,0.885,fuzzy,
+vol25_soap,ollama_naive,catch,phonetic_substitution,changed,change,change,,ollama_naive,Cached LLM output has no confidence score
+vol25_soap,ollama_naive,catch,phonetic_substitution,changed,change,change,,ollama_naive,Cached LLM output has no confidence score
+vol25_soap,ollama_dict,catch,phonetic_substitution,changed,change,change,,ollama_dict,Cached LLM output has no confidence score
+vol25_soap,ollama_dict,catch,phonetic_substitution,changed,change,change,,ollama_dict,Cached LLM output has no confidence score
+vol26_rbac,ollama_naive,regression,,the,,the,,ollama_naive,Cached LLM output has no confidence score
+vol28_csv,mozhi,regression,,catch,cache,catch,0.913,fuzzy,
+vol28_csv,ollama_naive,catch,phonetic_substitution,diploma,deployment,deployment,,ollama_naive,Cached LLM output has no confidence score
+vol28_csv,ollama_dict,catch,phonetic_substitution,diploma,deployment,deployment,,ollama_dict,Cached LLM output has no confidence score
+vol29_rest,mozhi,catch,phonetic_substitution,end point,endpoint,endpoint,1.000,fuzzy,
+vol29_rest,ollama_naive,catch,phonetic_substitution,end point,endpoint,endpoint,,ollama_naive,Cached LLM output has no confidence score
+vol29_rest,ollama_dict,catch,phonetic_substitution,end point,endpoint,endpoint,,ollama_dict,Cached LLM output has no confidence score
+vol30_json,ollama_naive,catch,phonetic_substitution,phasing,phishing,phishing,,ollama_naive,Cached LLM output has no confidence score
+vol30_json,ollama_dict,catch,phonetic_substitution,phasing,phishing,phishing,,ollama_dict,Cached LLM output has no confidence score
