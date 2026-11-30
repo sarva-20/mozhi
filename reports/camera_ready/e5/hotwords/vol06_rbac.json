@@ -1,0 +1,6 @@
+{
+  "file": "vol06_rbac",
+  "variant": "hotwords",
+  "transcript": "that's honestly a cleaner way to structure the config files the migration script left a few often records in the old table someone left the debug logging turned on in prod that's filling up the disk can we double check the subnet mask on the new server we are still waiting on the vendor to confirm the maintenance window the news which config didn't get saved before the power blip the old ticketing system is being retired at the end of the quatter we are not seeing the new build reflected on the staging server yet the audit trail shows someone deleted those records on purpose can we get someone from networking on this call it's they subnet can you confirm the new hires batch access was set up correctly the old server room still isn't on the new cooling schedule",
+  "detected_language": "en"
+}

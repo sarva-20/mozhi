@@ -1,0 +1,9 @@
+{
+  "recordings": 32,
+  "exact_string_identical_count": 32,
+  "normalized_token_identical_count": 32,
+  "wer_control_hypothesis_vs_cached_reference": 0.0,
+  "errors": 0,
+  "cached_reference_words": 3910,
+  "normalization": "existing evaluator tokenizer; case- and punctuation-insensitive"
+}

@@ -1,0 +1,40 @@
+corrector,transition,file,term,occurrence_index_in_file,reference_span,raw_span,corrected_span,reference_token_start,reference_token_end
+mozhi,raw_wrong_to_corrected_right,test_audio2,LAN,1,LAN,land,LAN,1,2
+mozhi,raw_wrong_to_corrected_right,test_audio2,RAID,2,RAID,read,RAID,10,11
+mozhi,raw_wrong_to_corrected_right,test_audio2,WAN,3,WAN,one,WAN,6,7
+mozhi,raw_wrong_to_corrected_right,test_audio2,WAN link,4,WAN link,one link,WAN link,6,8
+ollama_naive,raw_right_to_corrected_wrong,vol01_crud,router,8,router,router,of his,20,21
+ollama_dict,raw_wrong_to_corrected_right,vol05_sql,API,1,API,APS keep stymming,API,35,36
+ollama_dict,raw_wrong_to_corrected_right,vol05_sql,help desk,5,help desk,help,help desk,13,15
+ollama_dict,raw_right_to_corrected_wrong,vol07_stp,backup,1,backup,backup,backup and restore are,44,45
+ollama_naive,raw_wrong_to_corrected_right,vol07_stp,gateway,5,gateway,getaway,gateway,115,116
+ollama_dict,raw_wrong_to_corrected_right,vol07_stp,gateway,5,gateway,getaway,gateway,115,116
+ollama_naive,raw_wrong_to_corrected_right,vol10_uri,credential stuffing,3,credential stuffing,credentials stuffing,credential stuffing,95,97
+mozhi,raw_wrong_to_corrected_right,vol11_sql,ticket,6,ticket,,ticket,110,111
+ollama_dict,raw_right_to_corrected_wrong,vol12_dns,router,5,router,router,router Corrected terms proxies proxy depend depends shared dive shared drive containerist containerized mophis router,121,122
+ollama_dict,raw_wrong_to_corrected_right,vol14_uefi,OS,6,OS,voice,OS,51,52
+ollama_dict,raw_right_to_corrected_wrong,vol14_uefi,SQL,7,SQL,SQL,,28,29
+ollama_dict,raw_right_to_corrected_wrong,vol14_uefi,SQL injection,8,SQL injection,SQL injection,SQLi,28,30
+mozhi,raw_wrong_to_corrected_right,vol15_vm,subnet,6,subnet,submit,subnet,80,81
+ollama_dict,raw_wrong_to_corrected_right,vol15_vm,subnet,7,subnet,the sub,subnet,125,126
+mozhi,raw_wrong_to_corrected_right,vol15_vm,subnet mask,8,subnet mask,submit mask,subnet mask,80,82
+ollama_naive,raw_wrong_to_corrected_right,vol18_yaml,help desk,3,help desk,helpback,help desk,125,127
+ollama_dict,raw_wrong_to_corrected_right,vol18_yaml,help desk,3,help desk,helpback,help desk,125,127
+ollama_naive,raw_wrong_to_corrected_right,vol21_ids,credentials,1,credentials,decrement,credentials,87,88
+ollama_dict,raw_wrong_to_corrected_right,vol21_ids,credentials,1,credentials,decrement,credentials,87,88
+ollama_dict,raw_wrong_to_corrected_right,vol21_ids,WAN,8,WAN,van,WAN,91,92
+ollama_dict,raw_wrong_to_corrected_right,vol21_ids,WAN link,9,WAN link,van link,WAN link,91,93
+mozhi,raw_wrong_to_corrected_right,vol24_ddos,cache,1,cache,scale of,cache,51,52
+ollama_dict,raw_wrong_to_corrected_right,vol24_ddos,cache,1,cache,scale of,cache,51,52
+ollama_dict,raw_right_to_corrected_wrong,vol25_soap,router,8,router,router,router's configuration,19,20
+mozhi,raw_wrong_to_corrected_right,vol27_uefi,load balancer,4,load balancer,load balance at,load balancer,9,11
+ollama_naive,raw_wrong_to_corrected_right,vol27_uefi,load balancer,4,load balancer,load balance at,load balancer,9,11
+ollama_dict,raw_wrong_to_corrected_right,vol27_uefi,load balancer,4,load balancer,load balance at,load balancer,9,11
+mozhi,raw_wrong_to_corrected_right,vol29_rest,endpoint,4,endpoint,end,endpoint,93,94
+ollama_naive,raw_wrong_to_corrected_right,vol29_rest,endpoint,4,endpoint,end,endpoint,93,94
+ollama_dict,raw_wrong_to_corrected_right,vol29_rest,endpoint,4,endpoint,end,endpoint,93,94
+ollama_naive,raw_wrong_to_corrected_right,vol29_rest,proxy,6,proxy,,proxy,105,106
+ollama_dict,raw_wrong_to_corrected_right,vol29_rest,WAN,8,WAN,van,WAN,14,15
+ollama_dict,raw_wrong_to_corrected_right,vol29_rest,WAN link,9,WAN link,van link,WAN link,14,16
+ollama_naive,raw_wrong_to_corrected_right,vol30_json,phishing,4,phishing,phasing,phishing,24,25
+ollama_dict,raw_wrong_to_corrected_right,vol30_json,phishing,4,phishing,phasing,phishing,24,25

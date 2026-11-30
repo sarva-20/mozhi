@@ -1,0 +1,170 @@
+{
+  "spoken_only_control": {
+    "raw": {
+      "reference_words": 4016,
+      "raw_errors": 886,
+      "errors": 886,
+      "wer": 0.22061752988047809,
+      "phonetic_errors": 33,
+      "catches": 0,
+      "phonetic_catch_rate": null,
+      "regressions": null,
+      "domain_term_occurrences": 211,
+      "domain_terms_correct": 141,
+      "domain_term_accuracy": 0.6682464454976303
+    },
+    "mozhi": {
+      "reference_words": 4016,
+      "raw_errors": 886,
+      "errors": 893,
+      "wer": 0.2223605577689243,
+      "phonetic_errors": 35,
+      "catches": 5,
+      "phonetic_catch_rate": 0.14285714285714285,
+      "regressions": 5,
+      "domain_term_occurrences": 211,
+      "domain_terms_correct": 151,
+      "domain_term_accuracy": 0.7156398104265402
+    }
+  },
+  "spoken_only_hotwords": {
+    "raw": {
+      "reference_words": 4016,
+      "raw_errors": 993,
+      "errors": 993,
+      "wer": 0.2472609561752988,
+      "phonetic_errors": 26,
+      "catches": 0,
+      "phonetic_catch_rate": null,
+      "regressions": null,
+      "domain_term_occurrences": 211,
+      "domain_terms_correct": 152,
+      "domain_term_accuracy": 0.7203791469194313
+    },
+    "mozhi": {
+      "reference_words": 4016,
+      "raw_errors": 993,
+      "errors": 1007,
+      "wer": 0.25074701195219123,
+      "phonetic_errors": 27,
+      "catches": 0,
+      "phonetic_catch_rate": 0.0,
+      "regressions": 6,
+      "domain_term_occurrences": 211,
+      "domain_terms_correct": 154,
+      "domain_term_accuracy": 0.7298578199052133
+    }
+  },
+  "spoken_only_initial_prompt": {
+    "raw": {
+      "reference_words": 4016,
+      "raw_errors": 934,
+      "errors": 934,
+      "wer": 0.23256972111553784,
+      "phonetic_errors": 27,
+      "catches": 0,
+      "phonetic_catch_rate": null,
+      "regressions": null,
+      "domain_term_occurrences": 211,
+      "domain_terms_correct": 146,
+      "domain_term_accuracy": 0.6919431279620853
+    },
+    "mozhi": {
+      "reference_words": 4016,
+      "raw_errors": 934,
+      "errors": 943,
+      "wer": 0.23481075697211157,
+      "phonetic_errors": 26,
+      "catches": 3,
+      "phonetic_catch_rate": 0.11538461538461539,
+      "regressions": 5,
+      "domain_term_occurrences": 211,
+      "domain_terms_correct": 152,
+      "domain_term_accuracy": 0.7203791469194313
+    }
+  },
+  "frozen_control": {
+    "raw": {
+      "reference_words": 4170,
+      "raw_errors": 1023,
+      "errors": 1023,
+      "wer": 0.24532374100719426,
+      "phonetic_errors": 33,
+      "catches": 0,
+      "phonetic_catch_rate": null,
+      "regressions": null,
+      "domain_term_occurrences": 274,
+      "domain_terms_correct": 148,
+      "domain_term_accuracy": 0.5401459854014599
+    },
+    "mozhi": {
+      "reference_words": 4170,
+      "raw_errors": 1023,
+      "errors": 1029,
+      "wer": 0.24676258992805755,
+      "phonetic_errors": 35,
+      "catches": 5,
+      "phonetic_catch_rate": 0.14285714285714285,
+      "regressions": 5,
+      "domain_term_occurrences": 274,
+      "domain_terms_correct": 159,
+      "domain_term_accuracy": 0.5802919708029197
+    }
+  },
+  "frozen_hotwords": {
+    "raw": {
+      "reference_words": 4170,
+      "raw_errors": 1126,
+      "errors": 1126,
+      "wer": 0.27002398081534773,
+      "phonetic_errors": 26,
+      "catches": 0,
+      "phonetic_catch_rate": null,
+      "regressions": null,
+      "domain_term_occurrences": 274,
+      "domain_terms_correct": 157,
+      "domain_term_accuracy": 0.572992700729927
+    },
+    "mozhi": {
+      "reference_words": 4170,
+      "raw_errors": 1126,
+      "errors": 1140,
+      "wer": 0.2733812949640288,
+      "phonetic_errors": 27,
+      "catches": 0,
+      "phonetic_catch_rate": 0.0,
+      "regressions": 6,
+      "domain_term_occurrences": 274,
+      "domain_terms_correct": 159,
+      "domain_term_accuracy": 0.5802919708029197
+    }
+  },
+  "frozen_initial_prompt": {
+    "raw": {
+      "reference_words": 4170,
+      "raw_errors": 1074,
+      "errors": 1074,
+      "wer": 0.25755395683453236,
+      "phonetic_errors": 26,
+      "catches": 0,
+      "phonetic_catch_rate": null,
+      "regressions": null,
+      "domain_term_occurrences": 274,
+      "domain_terms_correct": 154,
+      "domain_term_accuracy": 0.5620437956204379
+    },
+    "mozhi": {
+      "reference_words": 4170,
+      "raw_errors": 1074,
+      "errors": 1083,
+      "wer": 0.25971223021582734,
+      "phonetic_errors": 25,
+      "catches": 3,
+      "phonetic_catch_rate": 0.12,
+      "regressions": 5,
+      "domain_term_occurrences": 274,
+      "domain_terms_correct": 160,
+      "domain_term_accuracy": 0.583941605839416
+    }
+  }
+}

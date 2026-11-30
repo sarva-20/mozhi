@@ -88,10 +88,36 @@ Mozhi is a collaborative Final Year Project, built and iterated on with teammate
 
 ---
 
+## Reproducing the paper analyses
+
+Use the `paper-final-benchmark` tag (commit `4f2ebb8`) and install the project
+and benchmark dependencies:
+
+```bash
+python3 -m pip install -r requirements.txt -r requirements-benchmark.txt
+PYTHONPATH=. python3 scripts/camera_ready_analysis.py
+PYTHONPATH=. python3 scripts/camera_ready_reconcile.py
+```
+
+Results and the experiment-specific methods are documented under
+[`reports/camera_ready/`](reports/camera_ready/). E5 re-transcription also
+requires the 32 local audio files; recordings are ignored by Git and are not
+distributed. With those files available locally, run:
+
+```bash
+PYTHONPATH=. python3 reports/camera_ready/e5/run_e5.py
+```
+
+E4 timing measurements are not included; see the report for the hardware
+constraint.
+
+---
+
 
 ## 📄 License
 
-Academic project — built for coursework and research purposes.
+The project is licensed under the [MIT License](LICENSE). Volunteer audio
+recordings are not included in the repository.
 
 ---
 

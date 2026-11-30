@@ -1,0 +1,39 @@
+file,corrector,edit,raw_span,corrected_span,reference_span,score,method,outcome
+test_audio2,mozhi,1,land,LAN,LAN,0.908313492063492,fuzzy,fix
+test_audio2,mozhi,2,one link,WAN link,WAN link,1.0,phrase_alias,fix
+test_audio2,mozhi,3,read,RAID,RAID,0.885,fuzzy,fix
+vol03_mfa,mozhi,2,back,backup,back,0.8911111111111112,fuzzy,regression
+vol03_mfa,mozhi,6,read,RAID,read,0.885,fuzzy,regression
+vol05_sql,mozhi,2,docker,Docker,Docker,1.0,fuzzy,neutral
+vol08_https,mozhi,1,catch,cache,catch,0.9126666666666667,fuzzy,regression
+vol10_uri,mozhi,3,route,router,rate,0.930050505050505,fuzzy,neutral
+vol11_sql,mozhi,4,tickets,ticket,says the,0.9474358974358974,fuzzy,neutral
+vol12_dns,mozhi,1,containerist,container,containerized,0.9239285714285714,fuzzy,neutral
+vol15_vm,mozhi,3,submit mask,subnet mask,subnet mask,0.8957744107744108,fuzzy,fix
+vol17_cd,mozhi,4,back,backup,back,0.8911111111111112,fuzzy,regression
+vol17_cd,mozhi,5,read,RAID,read,0.885,fuzzy,regression
+vol17_cd,mozhi,10,SSOP,SSO,SSO PAT,0.8838690476190477,fuzzy,neutral
+vol18_yaml,mozhi,2,Server,server,server,1.0,fuzzy,neutral
+vol19_ddos,mozhi,4,catch,cache,catch,0.9126666666666667,fuzzy,regression
+vol20_sftp,mozhi,3,restored,restore,restored,0.9585833333333332,fuzzy,regression
+vol21_ids,mozhi,1,road,RAID,rollback,0.885,fuzzy,neutral
+vol21_ids,mozhi,2,back,backup,,0.8911111111111112,fuzzy,neutral
+vol21_ids,mozhi,4,said,SSID,said,0.885,fuzzy,regression
+vol21_ids,mozhi,6,road,RAID,that node,0.885,fuzzy,neutral
+vol22_sql,mozhi,2,configuration,configuration item,config,0.8917481264255458,fuzzy,neutral
+vol22_sql,mozhi,5,restored,restore,rotated,0.9585833333333332,fuzzy,neutral
+vol23_api,mozhi,6,read,RAID,read,0.885,fuzzy,regression
+vol24_ddos,mozhi,1,catch,cache,,0.9126666666666667,fuzzy,neutral
+vol25_soap,mozhi,4,read,RAID,read,0.885,fuzzy,regression
+vol25_soap,mozhi,5,clients,client,client's,0.9547692307692307,fuzzy,neutral
+vol25_soap,mozhi,7,chips,chipset,check pings intermittently,0.915,fuzzy,neutral
+vol25_soap,mozhi,9,clients,client,network team blocked our,0.9547692307692307,fuzzy,neutral
+vol27_uefi,mozhi,1,load balance,load balancer,load balancer rule,0.9746153846153847,fuzzy,neutral
+vol27_uefi,mozhi,7,back,backup,back,0.8911111111111112,fuzzy,regression
+vol27_uefi,mozhi,8,us,USB,,0.8833333333333333,fuzzy,neutral
+vol28_csv,mozhi,1,catch,cache,catch,0.9126666666666667,fuzzy,regression
+vol28_csv,mozhi,2,configuration,configuration item,config,0.8917481264255458,fuzzy,neutral
+vol28_csv,mozhi,3,clip,CLI,blip,0.908313492063492,fuzzy,neutral
+vol28_csv,mozhi,7,configuration,configuration item,config,0.8917481264255458,fuzzy,neutral
+vol29_rest,mozhi,2,end point,endpoint,endpoint,1.0,fuzzy,fix
+vol30_json,mozhi,5,Service depends,service desk,service depends,0.8952037037037037,fuzzy,regression

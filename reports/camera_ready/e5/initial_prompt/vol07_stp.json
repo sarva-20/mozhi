@@ -1,0 +1,6 @@
+{
+  "file": "vol07_stp",
+  "variant": "initial_prompt",
+  "transcript": "The contractors laptop still hasn't been enrolled in device management. The laptop keeps blue-screening every time it waves from sleep. The new firewall policy is blocking traffic from our own office. The backup is stored fine, but the indexes needs to be rebuilt. The onboarding checklist still references a tool we retailed last year. The storage array is nearly full. We should plan and upgrade soon. I think the certificate expired last night. That's where login is failing. The reporting service keeps running out of temp space during the exporting. Someone needs to double-check the retention policy before we delete anything. The email getaway is bouncing messages from that one domain again. Honestly, that's the cleanest fix we had all sprint.",
+  "detected_language": "en"
+}

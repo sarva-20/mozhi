@@ -1,0 +1,6 @@
+{
+  "file": "vol19_ddos",
+  "variant": "hotwords",
+  "transcript": "I think the outage was caused by a misconfig load balancer rule we should probably achieve those old logs before the disk fails up the contractors laptop still hasn't been enrolled in device management someone should check if the outage affected building as well we need to update the DHCP settings on the new router someone should verify the disaster recovery site actually failed over correctly that's a good catch I hadn't thought about the edge case at all that's honestly a cleaner way to structure the config fails that laptop keeps blue-screening every time it wakes on sleep the new firewall policy is blocking traffic from our own office the workaround is fine around but we should fix the root cause eventually",
+  "detected_language": "en"
+}

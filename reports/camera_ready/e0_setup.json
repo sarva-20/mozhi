@@ -1,0 +1,28 @@
+{
+  "target_tag": "paper-final-benchmark",
+  "target_commit": "4f2ebb8bbf5454ab9261c5955582cecc63c51a62",
+  "selector_history": [
+    {
+      "commit": "7b091a8",
+      "finding": "The earliest reachable pipeline version already has DP selection; no pre-DP greedy implementation is available in this repository history."
+    }
+  ],
+  "ablation_selector": "standalone greedy left-to-right selector, because no pre-DP implementation exists in reachable history",
+  "cached_transcripts": 32,
+  "cached_detected_languages": [
+    "en"
+  ],
+  "whisper_call_source": {
+    "model_default": "parser.add_argument(\"--model\", default=\"base.en\")",
+    "model_load": "WhisperModel(args.model, device=\"cpu\", compute_type=\"int8\")",
+    "transcribe": "model.transcribe(str(audio_path), beam_size=5)",
+    "language_argument": "omitted; faster-whisper receives its default language=None",
+    "cache_provenance_limit": "Cached JSON records detected_language=en but do not record the model name or transcribe arguments; source defaults/call sites are verified, but the prior run's exact runtime invocation cannot be independently recovered from cache metadata."
+  },
+  "casing_punctuation_three_lines": [
+    "tokenize() preserves source-case tokens and character offsets; normalize() lowercases only for matching and strips surrounding apostrophes.",
+    "Punctuation is excluded from token matching but is not globally deleted from the transcript.",
+    "Corrections splice canonical dictionary casing into matched spans; all untouched source text, including punctuation, remains verbatim."
+  ],
+  "text_scoring": "Word-level, case-insensitive and punctuation-insensitive; expected transcripts retain the historical trailing acronym annotation line, as in the tagged evaluation."
+}

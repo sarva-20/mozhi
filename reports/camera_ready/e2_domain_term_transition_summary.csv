@@ -1,0 +1,36 @@
+corrector,term,raw_wrong_to_corrected_right,raw_right_to_corrected_wrong,net_occurrence_change
+mozhi,LAN,1,0,1
+mozhi,RAID,1,0,1
+mozhi,WAN,1,0,1
+mozhi,WAN link,1,0,1
+mozhi,cache,1,0,1
+mozhi,endpoint,1,0,1
+mozhi,load balancer,1,0,1
+mozhi,subnet,1,0,1
+mozhi,subnet mask,1,0,1
+mozhi,ticket,1,0,1
+ollama_dict,API,1,0,1
+ollama_dict,OS,1,0,1
+ollama_dict,SQL,0,1,-1
+ollama_dict,SQL injection,0,1,-1
+ollama_dict,WAN,2,0,2
+ollama_dict,WAN link,2,0,2
+ollama_dict,backup,0,1,-1
+ollama_dict,cache,1,0,1
+ollama_dict,credentials,1,0,1
+ollama_dict,endpoint,1,0,1
+ollama_dict,gateway,1,0,1
+ollama_dict,help desk,2,0,2
+ollama_dict,load balancer,1,0,1
+ollama_dict,phishing,1,0,1
+ollama_dict,router,0,2,-2
+ollama_dict,subnet,1,0,1
+ollama_naive,credential stuffing,1,0,1
+ollama_naive,credentials,1,0,1
+ollama_naive,endpoint,1,0,1
+ollama_naive,gateway,1,0,1
+ollama_naive,help desk,1,0,1
+ollama_naive,load balancer,1,0,1
+ollama_naive,phishing,1,0,1
+ollama_naive,proxy,1,0,1
+ollama_naive,router,0,1,-1

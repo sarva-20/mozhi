@@ -1,0 +1,182 @@
+{
+  "seed": 20261130,
+  "bootstrap_resamples": 10000,
+  "resampling_unit": "recording, paired across all correctors",
+  "percentile_method": "linear interpolation at (n - 1) * p",
+  "delta_wer_definition": "raw WER minus corrected WER; positive means fewer errors after correction",
+  "paired_delta_definition": "Mozhi delta WER minus comparator delta WER; positive favors Mozhi",
+  "correctors": {
+    "mozhi": {
+      "raw_wer": {
+        "estimate": 0.24532374100719426,
+        "ci95_percentile": [
+          0.21317498733881338,
+          0.27676032392431116
+        ]
+      },
+      "corrected_wer": {
+        "estimate": 0.24676258992805755,
+        "ci95_percentile": [
+          0.2146260797997192,
+          0.27820285140318046
+        ]
+      },
+      "delta_wer": {
+        "estimate": -0.0014388489208633094,
+        "ci95_percentile": [
+          -0.0041850732387816785,
+          0.0014811157738829918
+        ]
+      },
+      "catch_rate": {
+        "estimate": 0.14285714285714285,
+        "ci95_percentile": [
+          0.0,
+          0.32432432432432434
+        ]
+      },
+      "regressions_per_1000_reference_words": {
+        "estimate": 1.1990407673860912,
+        "ci95_percentile": [
+          0.24980796354805787,
+          2.226620484908461
+        ]
+      },
+      "per_record_delta_vs_zero_tests": {
+        "n_nonzero": 16,
+        "positive": 5,
+        "negative": 11,
+        "sign_test_two_sided_p": 0.210113525390625,
+        "wilcoxon_t_plus": 53.0,
+        "wilcoxon_t_minus": 83.0,
+        "wilcoxon_signed_rank_exact_two_sided_p": 0.45574951171875
+      }
+    },
+    "ollama_naive": {
+      "raw_wer": {
+        "estimate": 0.24532374100719426,
+        "ci95_percentile": [
+          0.21317498733881338,
+          0.27676032392431116
+        ]
+      },
+      "corrected_wer": {
+        "estimate": 0.38201438848920866,
+        "ci95_percentile": [
+          0.2763457818253508,
+          0.5631458745778672
+        ]
+      },
+      "delta_wer": {
+        "estimate": -0.1366906474820144,
+        "ci95_percentile": [
+          -0.3202218565655887,
+          -0.03277857536025193
+        ]
+      },
+      "catch_rate": {
+        "estimate": 0.23529411764705882,
+        "ci95_percentile": [
+          0.09993902439024396,
+          0.3939393939393939
+        ]
+      },
+      "regressions_per_1000_reference_words": {
+        "estimate": 2.8776978417266186,
+        "ci95_percentile": [
+          1.2549964719676299,
+          4.676365341637583
+        ]
+      },
+      "per_record_delta_vs_zero_tests": {
+        "n_nonzero": 30,
+        "positive": 5,
+        "negative": 25,
+        "sign_test_two_sided_p": 0.00032491423189640045,
+        "wilcoxon_t_plus": 36.0,
+        "wilcoxon_t_minus": 429.0,
+        "wilcoxon_signed_rank_exact_two_sided_p": 9.220093488693237e-06
+      }
+    },
+    "ollama_dict": {
+      "raw_wer": {
+        "estimate": 0.24532374100719426,
+        "ci95_percentile": [
+          0.21317498733881338,
+          0.27676032392431116
+        ]
+      },
+      "corrected_wer": {
+        "estimate": 0.6784172661870503,
+        "ci95_percentile": [
+          0.5002203887884268,
+          0.9256430470172371
+        ]
+      },
+      "delta_wer": {
+        "estimate": -0.4330935251798561,
+        "ci95_percentile": [
+          -0.6847264583374416,
+          -0.2533577372322892
+        ]
+      },
+      "catch_rate": {
+        "estimate": 0.20588235294117646,
+        "ci95_percentile": [
+          0.08,
+          0.3333333333333333
+        ]
+      },
+      "regressions_per_1000_reference_words": {
+        "estimate": 1.1990407673860912,
+        "ci95_percentile": [
+          0.248876944297923,
+          2.1774929048616958
+        ]
+      },
+      "per_record_delta_vs_zero_tests": {
+        "n_nonzero": 32,
+        "positive": 1,
+        "negative": 31,
+        "sign_test_two_sided_p": 1.5366822481155396e-08,
+        "wilcoxon_t_plus": 2.0,
+        "wilcoxon_t_minus": 526.0,
+        "wilcoxon_signed_rank_exact_two_sided_p": 1.3969838619232178e-09
+      }
+    }
+  },
+  "paired_comparisons": {
+    "mozhi_minus_ollama_naive_delta_wer": {
+      "estimate": 0.13731897547462996,
+      "ci95_percentile": [
+        0.031249812244652727,
+        0.31920531234789773
+      ],
+      "tests_on_per_recording_paired_delta_wer": {
+        "n_nonzero": 32,
+        "positive": 27,
+        "negative": 5,
+        "sign_test_two_sided_p": 0.00011307420209050179,
+        "wilcoxon_t_plus": 476.0,
+        "wilcoxon_t_minus": 52.0,
+        "wilcoxon_signed_rank_exact_two_sided_p": 1.802295446395874e-05
+      }
+    },
+    "mozhi_minus_ollama_dict_delta_wer": {
+      "estimate": 0.4176915892437377,
+      "ci95_percentile": [
+        0.2518082419170112,
+        0.6826913807628611
+      ],
+      "tests_on_per_recording_paired_delta_wer": {
+        "n_nonzero": 32,
+        "positive": 31,
+        "negative": 1,
+        "sign_test_two_sided_p": 1.5366822481155396e-08,
+        "wilcoxon_t_plus": 526.0,
+        "wilcoxon_t_minus": 2.0,
+        "wilcoxon_signed_rank_exact_two_sided_p": 1.3969838619232178e-09
+      }
+    }
+  }
+}

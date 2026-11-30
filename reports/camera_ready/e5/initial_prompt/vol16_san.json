@@ -1,0 +1,6 @@
+{
+  "file": "vol16_san",
+  "variant": "initial_prompt",
+  "transcript": "We think the update was regional, not just our data center, we noticed that checksum didn't match after the file transfer, we are really waiting on the vendor to confirm the maintenance window, that's all, the same request worked fine yesterday, the endpoint returns a 500 error whenever the request body is empty, the alert fired three times before anyone can actually look at it, the webhook stopped firing after we rotated the signing secret, the password reset emails landing in everyone's spam folder, that's actually a really good idea, let's go with it, the dashboard widget keeps throwing an error on refresh, can you check on the backup job actually completed last night, SCIN, SOC, IOPT, XML, GPU, VAN OS",
+  "detected_language": "en"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "vol10_uri",
+  "variant": "initial_prompt",
+  "transcript": "that's a reasonable timeline, let's confirm it with the client tomorrow, the load balancer is sending too much traffic to the second node, I think we're hitting a route limit on the third-party service, the report took four hours to run, the query needs an index, can you check if the backup job actually completed last night, we think the outage was regional, not just a data center, the access request is stuck in approval because the manager is out, the new hire still doesn't have access to the shared drive, we think there was a credentials staffing attempt overnight, we need a rollback plan in case the development goes sideways, someone should check if the replication lag is affecting reporting, the scan of flagged and outdated library in the dependency tree.",
+  "detected_language": "en"
+}

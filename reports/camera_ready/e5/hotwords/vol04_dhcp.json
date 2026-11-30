@@ -1,0 +1,6 @@
+{
+  "file": "vol04_dhcp",
+  "variant": "hotwords",
+  "transcript": "Someone needs to renew the domain before it lapses next week the dashboard widget keeps throwing an error on refresh someone should check if that outage affected billing as well can we schedule a maintenance window for the database migration can someone confirm the maintenance ticket actually went through the QA team found a regression in the search results ranking we finally trace the slowdown to an unindexed query in reporting we are seeing a memory leak whenever the batch job runs overnight someone needs to close out that incident ticket from last Friday the shared calendar invite didn't sink to half the attendees the WAN link to the branch office keeps dropping every afternoon that's actually the third time this exact ticket has been reopened",
+  "detected_language": "en"
+}

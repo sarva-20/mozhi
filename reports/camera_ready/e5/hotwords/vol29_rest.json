@@ -1,0 +1,6 @@
+{
+  "file": "vol29_rest",
+  "variant": "hotwords",
+  "transcript": "the change request in signing off before it goes to the review board the WAN link to the branch office keeps dropping every afternoon can we schedule a maintenance window for the database migration the workaround is fine for now we should fix the roof cost eventually the test environment doesn't have the same data volume as protection we are still waiting on the vendor to confirm the maintenance window can you check whether the load test numbers actually match the production traffic the shared inbox holds got overwritten during the main migration the endpoint returns a 500 error whenever the request word is empty the proxy's catching stale response is even after weekly order the deployment pipeline is still stuck waiting for a manual approval step the new winters accidentally forced over the main branch",
+  "detected_language": "en"
+}

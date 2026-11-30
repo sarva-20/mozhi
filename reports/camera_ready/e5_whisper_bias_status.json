@@ -1,0 +1,17 @@
+{
+  "status": "blocked",
+  "requested_recordings": 32,
+  "audio_files_found": 0,
+  "audio_file_names": [],
+  "cached_transcripts_found": 32,
+  "reason": "The tagged worktree contains expected-text files and cached transcripts but no source audio files, so hotword/initial_prompt re-transcription cannot run. Existing cached transcripts were not modified.",
+  "planned_variants": [
+    "base.en with the 319 dictionary terms as hotwords",
+    "base.en with the 319 dictionary terms as initial_prompt"
+  ],
+  "original_checkout_audio_directory": "/Users/sarvatarshansankar20/Downloads/mozhi/data/volunteer_audio",
+  "original_checkout_audio_count": 32,
+  "original_checkout_missing_requested_stems": [],
+  "e5_rerun_performed": false,
+  "e5_rerun_note": "Source recordings were found in the original checkout; this reconciliation request only asked to locate them, so the prior E5 transcription outputs remain unrun."
+}

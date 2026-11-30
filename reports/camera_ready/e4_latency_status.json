@@ -1,0 +1,8 @@
+{
+  "status": "blocked",
+  "required_hardware": "Ryzen 5 5600X desktop",
+  "observed_platform": "macOS-27.2.1-arm64-arm-64bit",
+  "observed_processor": "Apple M4",
+  "requested_protocol": "3 warm-ups + 10 timed correct_text() calls; dictionary sizes 25/50/100/200/319 with 5 seeds; synthetic 1000/2000/5000-term dictionaries; transcript lengths 25/50/100/200/400; per-transcript timings for 32 recordings; cProfile top-10 for 122-word transcript",
+  "reason": "The current execution host is an Apple M4 Mac, not the specified Ryzen 5 5600X. No timing numbers were generated to avoid presenting hardware-mismatched measurements as compliant."
+}
