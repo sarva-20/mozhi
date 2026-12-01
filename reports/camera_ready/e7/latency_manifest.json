@@ -1,0 +1,39 @@
+{
+  "machine": "Apple M4",
+  "reporting": "relative ratios only; no absolute latency values are saved",
+  "dictionary_sizes": [
+    50,
+    100,
+    200,
+    319
+  ],
+  "dictionary_seeds": [
+    20261130,
+    20261131,
+    20261132
+  ],
+  "synthetic_sizes": [
+    1000,
+    2000
+  ],
+  "synthetic_padding": "Google-10000 list, alphabetic unique words only; labelled SYNTHETIC",
+  "transcript_lengths": [
+    25,
+    50,
+    100,
+    200,
+    400
+  ],
+  "transcript_length_source": "prefixes of concatenated cached transcript tokens",
+  "warmups": 3,
+  "timed_runs": 7,
+  "reported_statistic": "median",
+  "dictionary_subset_baseline": "50-term median for the same seed",
+  "transcript_length_baseline": "25-word median",
+  "synthetic_baseline": "median of the three 319-term full-dictionary measurements",
+  "cprofile_input_words": 122,
+  "cprofile_input_source": "vol01_crud",
+  "cprofile_output": "top 10 by cumulative time, expressed as percent of total profile time",
+  "google_10000_url": "https://github.com/first20hours/google-10000-english",
+  "google_10000_sha256": "9c965d384526facc59260e94f8ccff1582633fa385004abe1455ed457062acbc"
+}

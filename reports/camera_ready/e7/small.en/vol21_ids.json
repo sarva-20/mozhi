@@ -1,0 +1,6 @@
+{
+  "file": "vol21_ids",
+  "model": "small.en",
+  "transcript": "The storage array is nearly full. We should plan and upgrade soon. We need a road back plan in case the deployment goes sideways. We are not seeing any, we are not seeing the new build reflected on the stacking server yet. The support said they would follow up on the SLA branch by the end of the day. The dashboard filter resets every time you refresh the page. The access request was stuck in approval because of the managers out. We lost quorum on the cluster after the node went down. We should probably rotate the service account decrement should this mean. The WAN link to the entire branch office keeps dropping every after home. The support client doesn't handle accounts with special characters well. That's a fair point we should place it on tomorrow's standard. The shared calendar invite agency will put the half of the attendees.",
+  "detected_language": "en"
+}

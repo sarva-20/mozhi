@@ -1,0 +1,6 @@
+{
+  "file": "vol28_csv",
+  "model": "small.en",
+  "transcript": "We need a rollback plan in case the deployment goes sideways. That is a good catch. I hadn't thought about the edge case at all. The new switch configuration didn't get saved before the power flip. Nobody documented how the old con job was supposed to work. The vendors API changed the response format without any warning. The gateway seems to be rejecting the connections from the subnet. The password reset emails are landing in everyone's spam folder. The configuration drifted between environments again after the last change. The migration script left a few orphaned records in the old table. The QI team found a registration in the search result framework. We need to update the DHCP settings in the new router. The client wants to status update before the change window closes.",
+  "detected_language": "en"
+}

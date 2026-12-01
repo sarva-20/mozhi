@@ -1,0 +1,34 @@
+{
+  "machine": "Apple M4",
+  "seed": 20261130,
+  "resamples": 10000,
+  "resampling_unit": "recording",
+  "percentile_method": "linear interpolation at (n-1)*p",
+  "change_definition": "candidate errors minus baseline errors, divided by resampled reference words; negative favors candidate",
+  "comparisons": {
+    "raw_model_vs_cached_raw": {
+      "estimate": -0.04196642685851319,
+      "ci95_percentile": [
+        -0.05461734451249461,
+        -0.03004886762925562
+      ],
+      "paired_by_recording": true
+    },
+    "mozhi_model_vs_mozhi_cached": {
+      "estimate": -0.03980815347721822,
+      "ci95_percentile": [
+        -0.05206986340592525,
+        -0.028209402218058385
+      ],
+      "paired_by_recording": true
+    },
+    "mozhi_model_output_vs_raw_model": {
+      "estimate": 0.0035971223021582736,
+      "ci95_percentile": [
+        0.0009306600136753047,
+        0.006241036020745311
+      ],
+      "paired_by_recording": true
+    }
+  }
+}

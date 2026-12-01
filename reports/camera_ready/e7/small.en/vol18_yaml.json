@@ -1,0 +1,6 @@
+{
+  "file": "vol18_yaml",
+  "model": "small.en",
+  "transcript": "The client keeps getting logged out every 15 minutes for no reason. We need to whitelist the type E before the integration text will pass. The whole ticketing system is being retired at the end of the quarter. We should probably automate that manual restart setup. Can you check if the license renewed? Everyone's getting logged out. The whole server room still isn't on the new loading schedule. We are not sure if the outage was on our end or the provider's. When someone comes for the maintenance ticket actually went through, we are not sure if that's a browser catching issue or a real bug. The new employee still can't print from the third floor. The hairback is backed up because of the outage earlier.",
+  "detected_language": "en"
+}

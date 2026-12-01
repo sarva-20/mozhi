@@ -1,0 +1,6 @@
+{
+  "file": "vol15_vm",
+  "model": "small.en",
+  "transcript": "The scanner keeps flagging the same false positive every week. The change request needs sign off before it goes to the review board. We finally traced the slowdown to an uninduced query in reporting. The token expired mid-session, so the approach silently failed. The scheduled reboot didn't actually apply the pending updates. The new laptop image still has the old antivirus client bundled in. The staging environment is out of sync with the production again. When you double-check the submit mask on the new server, we think the incident was triggered by a stale cache entry. The audio trial shows someone deleted those records on purpose. Our uptime dropdown below the promise threshold this quarter. The gateway seems to be rejecting connections from the subset.",
+  "detected_language": "en"
+}

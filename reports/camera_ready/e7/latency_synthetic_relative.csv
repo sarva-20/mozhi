@@ -1,0 +1,3 @@
+machine,label,terms,median_relative_to_319_term_dictionary,warmups,timed_runs,padding_source
+Apple M4,SYNTHETIC,1000,3.1118922955988895,3,7,google-10000-english.txt
+Apple M4,SYNTHETIC,2000,6.324049391668143,3,7,google-10000-english.txt

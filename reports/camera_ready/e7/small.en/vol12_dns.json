@@ -1,0 +1,6 @@
+{
+  "file": "vol12_dns",
+  "model": "small.en",
+  "transcript": "The client's proxies is stripping headers our service depend on. Can you confirm the new highest batch access was set up correctly? The new higher still does not have access to the shared drive. I think we are hitting on a rate limit on the third party service. That fix works locally but breaks in the containerized environment. The onboarding checklist still reference a tool we retired last year. I restarted the service but the queue is still backed up. The reader replica failed behind after the schema changed last night. The client's network team blocked our outbound request by mistake. I think the certificate expired last night. That's why login is failing. The firewall rule change didn't get pushed into the Morpheus router.",
+  "detected_language": "en"
+}

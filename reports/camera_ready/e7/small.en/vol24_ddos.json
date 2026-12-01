@@ -1,0 +1,6 @@
+{
+  "file": "vol24_ddos",
+  "model": "small.en",
+  "transcript": "The dashboard weight widget keeps throwing an error on refresh. We are not sure if that's a browser cache issue or a real-time bug. The vendor status page still says everything is operational. We finally traced the slow down to an unindexed query in reporting. We think the incident was triggered by a scale of cache entry. The encryption key needs to be rotated before the audit. The audit trail should show someone deleted the records on the progress. We are seeing many leak whenever the batch chopped with an overnight. The storage array is nearly full, we should plan upgrades soon. The new laptop images still has old anti-virus client bundled in. Someone needs to remove the domain before it lapses next week. We should probably automate the manual restart stuff.",
+  "detected_language": "en"
+}

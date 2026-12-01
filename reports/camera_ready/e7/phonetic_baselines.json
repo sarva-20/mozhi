@@ -1,0 +1,62 @@
+{
+  "machine": "Apple M4",
+  "reference": "frozen expected text; 4,170 words",
+  "input": "32 checked-in cached transcripts",
+  "monkeypatch": "replaced only scorer.metaphone_score; no app/ files changed",
+  "methods": [
+    {
+      "machine": "Apple M4",
+      "baseline": "Soundex",
+      "raw_errors": 1023,
+      "corrected_errors": 1033,
+      "reference_words": 4170,
+      "phonetic_errors": 34,
+      "catches": 7,
+      "regressions": 14,
+      "raw_wer": 0.24532374100719426,
+      "corrected_wer": 0.24772182254196642,
+      "catch_rate": 0.20588235294117646,
+      "scoring_feature": "sorted per-word Soundex codes compared by Jaro-Winkler",
+      "metaphone_weight": 0.4,
+      "jaro_winkler_weight": 0.35,
+      "token_sort_weight": 0.25,
+      "threshold": 0.88
+    },
+    {
+      "machine": "Apple M4",
+      "baseline": "NYSIIS",
+      "raw_errors": 1023,
+      "corrected_errors": 1041,
+      "reference_words": 4170,
+      "phonetic_errors": 40,
+      "catches": 7,
+      "regressions": 15,
+      "raw_wer": 0.24532374100719426,
+      "corrected_wer": 0.24964028776978417,
+      "catch_rate": 0.175,
+      "scoring_feature": "sorted per-word NYSIIS codes compared by Jaro-Winkler",
+      "metaphone_weight": 0.4,
+      "jaro_winkler_weight": 0.35,
+      "token_sort_weight": 0.25,
+      "threshold": 0.88
+    },
+    {
+      "machine": "Apple M4",
+      "baseline": "Match-rating codex",
+      "raw_errors": 1023,
+      "corrected_errors": 1024,
+      "reference_words": 4170,
+      "phonetic_errors": 34,
+      "catches": 7,
+      "regressions": 6,
+      "raw_wer": 0.24532374100719426,
+      "corrected_wer": 0.24556354916067147,
+      "catch_rate": 0.20588235294117646,
+      "scoring_feature": "sorted per-word Match-rating codex codes compared by Jaro-Winkler",
+      "metaphone_weight": 0.4,
+      "jaro_winkler_weight": 0.35,
+      "token_sort_weight": 0.25,
+      "threshold": 0.88
+    }
+  ]
+}

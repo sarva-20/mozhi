@@ -1,0 +1,40 @@
+{
+  "machine": "Apple M4",
+  "model": "small.en",
+  "device": "CPU",
+  "compute_type": "int8",
+  "beam_size": 5,
+  "reference": "frozen expected text; 4,170 words",
+  "metrics": {
+    "ref_words": 4170,
+    "raw_errors": 848,
+    "corrected_errors": 863,
+    "phonetic_errors": 17,
+    "catches": 3,
+    "regressions": 11,
+    "domain_term_occurrences": 274,
+    "raw_domain_terms_correct": 160,
+    "corrected_domain_terms_correct": 167,
+    "raw_wer": 0.20335731414868105,
+    "corrected_wer": 0.20695443645083933,
+    "phonetic_catch_rate": 0.17647058823529413,
+    "raw_domain_term_accuracy": 0.583941605839416,
+    "corrected_domain_term_accuracy": 0.6094890510948905
+  },
+  "cached_control": {
+    "ref_words": 4170,
+    "raw_errors": 1023,
+    "corrected_errors": 1029,
+    "phonetic_errors": 35,
+    "catches": 5,
+    "regressions": 5,
+    "domain_term_occurrences": 274,
+    "raw_domain_terms_correct": 148,
+    "corrected_domain_terms_correct": 159,
+    "raw_wer": 0.24532374100719426,
+    "corrected_wer": 0.24676258992805755,
+    "phonetic_catch_rate": 0.14285714285714285,
+    "raw_domain_term_accuracy": 0.5401459854014599,
+    "corrected_domain_term_accuracy": 0.5802919708029197
+  }
+}

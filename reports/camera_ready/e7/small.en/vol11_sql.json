@@ -1,0 +1,6 @@
+{
+  "file": "vol11_sql",
+  "model": "small.en",
+  "transcript": "The token expired meditation, so the approach silently failed. The scanner keeps flagging the same false positive every week. The new laptop image still has the old antivirus client bundled in. We need to whitelist that IP before the integration test will pass. That's actually a really good idea. Let's go with it. The support queue jumped overnight. Must be tired of that outage. The build broke because dependency wasn't dissolved correctly. The support trip escalated it before even trying to reproduce the issue. The proxy is catching stale responses even after we cleared this. I think the outage was caused by a misconfident load balancer rule. The tickets say printer driver is installing on the new laptop.",
+  "detected_language": "en"
+}

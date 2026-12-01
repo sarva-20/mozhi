@@ -1,0 +1,6 @@
+{
+  "file": "vol08_https",
+  "model": "small.en",
+  "transcript": "That's a good catch. I hadn't thought about the edge case at all. The VPN client won't connect from home for half the team today. We lost quorum on the cluster after the node went down. That endpoint returns a 500 error whenever the request body is empty. The alert fired three times before anyone actually looked at it. The dashboard filters reset every time you refresh the page. We should probably rotate the service account credentials this month. The client keeps getting logged out every 15 minutes for no reason. The client's network team blocked a outbound request by mistake. Someone should verify the disaster recovery site actually failed over correctly. We are not sure if the outage was on our end or the providers. The ID crashed twice while I was debugging that function.",
+  "detected_language": "en"
+}

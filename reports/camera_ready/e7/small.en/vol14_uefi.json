@@ -1,0 +1,6 @@
+{
+  "file": "vol14_uefi",
+  "model": "small.en",
+  "transcript": "The email gateway is bouncing messages from that one domain again. That's actually the third time this exact ticket has been reopened. The security team flagged a possible SQL injection attempt. The build broke because a dependency wasn't resolved correctly. The mobile app crashes on launch for anyone on the older OS version. Someone left the debug login turned on in one prod. That's filling up the disk. The support rep escalated it before even trying to reproduce the issue. The new switch hasn't stored in the network inventory yet. Someone needs to check the antivirus kits co-entering the installer. We think there is a credential suffering attempt overnight. UEFI OAuth IAM ICMP CRUAD UAT IDS",
+  "detected_language": "en"
+}
