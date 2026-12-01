@@ -1,0 +1,12 @@
+{
+  "machine": "Apple M4",
+  "faster_whisper_version": "1.0.3",
+  "model": "small.en",
+  "device": "cpu",
+  "compute_type": "int8",
+  "beam_size": 5,
+  "language_argument": "omitted",
+  "audio_directory_read_only": "/Users/sarvatarshansankar20/Downloads/mozhi/data/volunteer_audio",
+  "recordings": 32,
+  "cached_transcripts_modified": false
+}

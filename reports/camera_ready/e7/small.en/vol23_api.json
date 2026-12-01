@@ -1,0 +1,6 @@
+{
+  "file": "vol23_api",
+  "model": "small.en",
+  "transcript": "Someone should check if the replication lag is affecting the reporting. The reporting server keeps running out of temporary space during the export. The scheduled job overlapped within the backup window and locked the table. The build is broke because a dependency wasn't resolved correctly. We think the outrage was reached but it's just our data center. Can you confirm the new hires badged across? Access was set up correctly. Our uptime dropped below the promised threshold this quarter. That's actually the third time the exact ticket has been reported this month. Someone needs to close out the incident ticket from the last Friday. The email gateway is bouncing messages from one domain to one domain again. Honestly, that's the cleanest fix we have had all the spread. The support team needs to read access to that log bucket.",
+  "detected_language": "en"
+}

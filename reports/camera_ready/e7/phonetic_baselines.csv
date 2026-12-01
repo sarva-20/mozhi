@@ -1,0 +1,4 @@
+machine,baseline,raw_errors,corrected_errors,reference_words,phonetic_errors,catches,regressions,raw_wer,corrected_wer,catch_rate,scoring_feature,metaphone_weight,jaro_winkler_weight,token_sort_weight,threshold
+Apple M4,Soundex,1023,1033,4170,34,7,14,0.24532374100719426,0.24772182254196642,0.20588235294117646,sorted per-word Soundex codes compared by Jaro-Winkler,0.4,0.35,0.25,0.88
+Apple M4,NYSIIS,1023,1041,4170,40,7,15,0.24532374100719426,0.24964028776978417,0.175,sorted per-word NYSIIS codes compared by Jaro-Winkler,0.4,0.35,0.25,0.88
+Apple M4,Match-rating codex,1023,1024,4170,34,7,6,0.24532374100719426,0.24556354916067147,0.20588235294117646,sorted per-word Match-rating codex codes compared by Jaro-Winkler,0.4,0.35,0.25,0.88

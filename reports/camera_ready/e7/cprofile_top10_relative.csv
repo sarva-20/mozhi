@@ -1,0 +1,11 @@
+machine,rank,function,calls,cumulative_time_percent_of_profile,profile_words
+Apple M4,1,pipeline.py:206(correct_text),1,99.99951946928465,122
+Apple M4,2,pipeline.py:183(_best_fuzzy_match),554,99.80830312605038,122
+Apple M4,3,scorer.py:72(combined_score),176656,61.464133842608376,122
+Apple M4,4,scorer.py:64(_score_once),248552,59.44191329431282,122
+Apple M4,5,scorer.py:43(metaphone_score),248552,36.28779039060057,122
+Apple M4,6,scorer.py:32(_sorted_metaphone_code),497104,28.636617235460474,122
+Apple M4,7,~:0(<built-in method builtins.any>),177104,17.597110753766838,122
+Apple M4,8,morphology.py:118(is_ordinary_inflection),176657,15.305022421053282,122
+Apple M4,9,pipeline.py:187(<genexpr>),2120415,13.60152909514469,122
+Apple M4,10,~:0(<built-in method jellyfish._rustyfish.jaro_winkler_similarity>),497104,12.972809097757441,122

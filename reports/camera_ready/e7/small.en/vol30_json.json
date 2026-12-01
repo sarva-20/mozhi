@@ -1,0 +1,6 @@
+{
+  "file": "vol30_json",
+  "model": "small.en",
+  "transcript": "Someone needs to check why the antivirus keeps quarantining that installer. We should properly rotate the service account credential this month. We think the phishing email got paused the filter because of the typo domain. We think there is a credential stuffing attempt overnight. That's odd. The same requests were defined yesterday. The night sync job failed silently for almost a week before anyone noticed. We lost quorum on the cluster after the node went down. The token expired mid-session so the upload was silently failed. The contractor's laptop still hasn't been enrolled in device management. The client's proxy is stripping headers so our service depends on. The ticket says the printer driver is not installing on the new laptops. Someone should check if the outage affected the building as well.",
+  "detected_language": "en"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "vol03_mfa",
+  "model": "small.en",
+  "transcript": "The schedule reboot didn't actually apply the pending updates. We rolled back the release because the checkout flow was throwing errors. The monitoring dashboard hasn't updated in almost 20 minutes. The new switch hasn't shown up in the network inventory yet. The webhook stopped firing after we rotated the signing secret. Someone needs to check why the antivirus keeps warranting that installer. The vendor's API changed the response format without any warning. Nobody documented how the old cron job was supposed to work. We need to update the DHCP settings on the new router. The config drifted between environments again after the last change. Someone needs to review the access logs from the suspicious login. The support team needs read access to that log bucket.",
+  "detected_language": "en"
+}

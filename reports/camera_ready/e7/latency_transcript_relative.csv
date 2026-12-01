@@ -1,0 +1,6 @@
+machine,transcript_words,median_relative_to_25_words,warmups,timed_runs,source
+Apple M4,25,1.0,3,7,prefix of concatenated cached transcript tokens
+Apple M4,50,2.2315091491036587,3,7,prefix of concatenated cached transcript tokens
+Apple M4,100,4.640293690959932,3,7,prefix of concatenated cached transcript tokens
+Apple M4,200,9.731637351953975,3,7,prefix of concatenated cached transcript tokens
+Apple M4,400,19.65923630389516,3,7,prefix of concatenated cached transcript tokens

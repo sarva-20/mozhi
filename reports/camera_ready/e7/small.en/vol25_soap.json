@@ -1,0 +1,6 @@
+{
+  "file": "vol25_soap",
+  "model": "small.en",
+  "transcript": "Someone accidentally deleted the stacking database this morning. The firewall rule change didn't get pushed to the branch of his router. The staging environment is out of sync with the production again. Someone needs to patch the firmware before the weekend rolled out. The read replica fall behind after the schema changed last night. The new hire still doesn't have access to the shared drive. The client's firewall is dropping or health checks pinged immediately. The scheduled reboot didn't actually apply the pending updates. Someone needs to review the access logs from the suspicious login. Someone should check if the replication lag is affecting reporting. The client's network team blocked our outbound request by mistake. The onboarding client checklist still preferences a tool being tired last year.",
+  "detected_language": "en"
+}
